@@ -1,0 +1,2054 @@
+/* ブログの記事のページで共有する CSS（記事の見本 BlogPost.html の CSS を集めた物。claude_blog_static_1210.py） */
+
+body{margin:0;font-family:'Noto Sans JP',sans-serif;color:#17232D}
+a{color:#0B4C84}a:hover{color:#062F54}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+a span[aria-hidden="true"]{display:inline-block}
+.bt span[aria-hidden="true"]{animation:nudge .8s ease-in-out .6s 3}
+a:focus-visible span[aria-hidden="true"]{animation:nudge .8s ease-in-out infinite}@media (hover:hover){a:hover span[aria-hidden="true"]{animation:nudge .8s ease-in-out infinite}}
+.bt{transition:filter .2s}@media (hover:hover){.bt:hover{filter:brightness(1.12)}}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,40px);box-sizing:border-box}
+.lab{margin:0 0 8px;font-size:15px;font-weight:700;color:#0B4C84}
+.memo{margin:20px 0 0;padding:12px 16px;background:#FFF7DB;border:1px dashed #C99A06;font-size:14.5px;line-height:1.8;color:#5A4500}
+.memo b{display:block;font-size:13px;color:#8A6A00}
+.sec{padding:28px 0;border-top:1px solid #D8E1E8}
+.sec h2{margin:0;font-size:20px;color:#031F39}
+.st{width:100%;margin-top:14px;border-collapse:collapse;font-size:16px}
+.st th,.st td{padding:10px 12px;border:1px solid #D8E1E8;text-align:left}
+.st thead th{background:#F4F7F9;font-size:14.5px;color:#3A4853}
+.st td.n{text-align:right;font-weight:700}
+.tw-n{display:none}
+@media (max-width:599px){.tw{overflow-x:auto;margin-top:14px;-webkit-overflow-scrolling:touch}.tw .st{min-width:520px;margin-top:0}.tw .st td:first-child,.tw .st th:first-child{position:sticky;left:0;z-index:1;background:#FFFFFF;box-shadow:1px 0 0 #D8E1E8}.tw .st thead th:first-child{background:#F4F7F9}.tw-n{display:block;margin:12px 0 0;font-size:14px;color:#4F6475}.sec{padding:24px 0}.sec h2{font-size:18px}}
+.pv-l{margin:12px 0 0;padding-left:1.3em;font-size:16.5px;line-height:1.9}
+.pv-l li+li{margin-top:4px}
+.pv-l b{color:#031F39}
+.pv-p{margin:12px 0 0;font-size:16.5px;line-height:1.9}
+.pv-u th{width:15em;font-weight:700;color:#031F39;vertical-align:top}
+.pv-c{margin:14px 0 0;border-top:2px solid #031F39;font-size:16px;line-height:1.8}
+.pv-c>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 20px;padding:12px 4px;border-bottom:1px solid #D8E1E8}
+.pv-c dt{font-weight:700;color:#031F39}.pv-c dd{margin:0}
+.pv-d{margin:12px 0 0;font-size:15px;color:#4F6475}
+@media (max-width:599px){.pv-u,.pv-u tbody,.pv-u tr,.pv-u th,.pv-u td{display:block;width:auto}.pv-u tr{padding:10px 0;border-bottom:1px solid #D8E1E8}.pv-u th,.pv-u td{padding:0;border:0}.pv-u th{margin-bottom:2px;font-size:15px}.pv-u{border-top:1px solid #D8E1E8}.pv-c>div{grid-template-columns:minmax(0,1fr);gap:0;padding:10px 0}.pv-c dt{font-size:14px}.pv-l,.pv-p{font-size:16px;line-height:1.85}}
+html.spm-lock,html.spm-lock body{overflow:hidden}
+/* sp-chrome: スマホ版の共通部品（ヘッダー56px・開閉メニュー・下の固定バー） */
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ext{flex:none;width:14px;height:14px;margin-left:5px;vertical-align:-2px}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a[href^="tel:"]{white-space:nowrap}
+.spmb,.spb,.spm,.ptab{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+@media (max-width:959px){
+.hd2{position:static!important;flex-wrap:nowrap!important;gap:0!important;height:56px;box-sizing:border-box;padding:0 0 0 16px!important;margin-bottom:0!important;color:#031F39!important;background:#FFFFFF!important;border-bottom:1px solid #D8E1E8!important;backdrop-filter:none!important}
+.hd2 > nav,.hd2 > .hd2-x{display:none!important}
+.lgo{gap:8px!important;min-height:56px!important;min-width:0}
+.lgo svg{width:34px!important;height:34px!important;flex:none}
+.lgo-n{font-size:18px!important;white-space:nowrap}
+.spmb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:none;width:56px;height:56px;margin:0 0 0 auto;padding:0;border:0;background:none;color:#031F39;font:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.spmb .ic{width:24px;height:24px}
+.spmb:active{background:#EAF1F8}
+.spb{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));box-sizing:content-box;height:56px;padding-bottom:env(safe-area-inset-bottom,0px);background:#FFFFFF;border-top:1px solid #D8E1E8;box-shadow:0 -4px 16px rgba(3,31,57,.06)}
+.spb a,.spb button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;margin:0;padding:0;border:0;background:none;color:#031F39;font:inherit;font-size:13px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.spb .ic{width:22px;height:22px}
+.spb .spb-tel{background:#0B4C84;color:#FFFFFF}
+.spb a[aria-current="page"]{color:#0B4C84;box-shadow:inset 0 3px 0 #0B4C84}
+.spb a:active,.spb button:active{background:#EAF1F8}.spb .spb-tel:active{background:#062F54}
+.spb a:focus-visible,.spb button:focus-visible,.spmb:focus-visible,.spm a:focus-visible,.spm button:focus-visible{outline:3px solid #2E8B4E;outline-offset:-3px}
+body:has(:is(input:not([type=radio]):not([type=checkbox]),select,textarea):focus) .spb{display:none}
+.ft{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.spm.open{display:block;position:fixed;inset:0;z-index:60}
+.spm-bg{position:absolute;inset:0;background:rgba(3,31,57,.55)}
+.spm-p{position:absolute;top:0;right:0;bottom:0;display:flex;flex-direction:column;width:min(88vw,380px);overflow-y:auto;overscroll-behavior:contain;background:#FFFFFF;box-shadow:-8px 0 24px rgba(3,31,57,.18);animation:spm-in .2s ease-out both}
+@keyframes spm-in{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.spm-h{display:flex;flex:none;align-items:center;justify-content:space-between;height:56px;padding-left:20px;border-bottom:1px solid #D8E1E8}
+.spm-h p{margin:0;font-size:16px;font-weight:700;color:#031F39}
+.spm-x{display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0;padding:0;border:0;background:none;color:#031F39;cursor:pointer}
+.spm-x .ic{width:24px;height:24px}
+.spm ul{list-style:none;margin:0;padding:0}
+.spm li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 20px;border-bottom:1px solid #E3EAF0;color:#031F39;font-size:17px;font-weight:700;line-height:1.4;text-decoration:none}
+.spm li a::after{content:"";flex:none;width:7px;height:7px;margin-right:4px;border-top:2px solid #8DA3B5;border-right:2px solid #8DA3B5;transform:rotate(45deg)}
+.spm li a.spm-out::after{display:none}
+.spm li a.spm-out .ext{width:18px;height:18px;margin:0 2px 0 auto;color:#5F7A90}
+.spm li a[aria-current="page"]{box-shadow:inset 4px 0 0 #0B4C84;color:#0B4C84}
+.spm li a:active{background:#EAF1F8}
+.spm-f{flex:1 0 auto;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));background:#F4F7F9}
+.spm-tel{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:8px 18px;box-sizing:border-box;background:#0B4C84;color:#FFFFFF!important;text-decoration:none}
+.spm-tel span{font-size:14px;font-weight:700}.spm-tel b{font-size:22px;line-height:1.3}
+.spm-hr{margin:8px 0 12px;font-size:14px;line-height:1.7;color:#4F6475}
+.spm-cta{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid #0B4C84;background:#FFFFFF;color:#0B4C84;font-size:16px;font-weight:700;text-decoration:none}
+.ptab{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #D8E1E8;background:#FFFFFF}
+.ptab a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 8px;font-size:15px;font-weight:700;color:#4F6475;text-decoration:none;text-align:center;line-height:1.4}
+.ptab a[aria-current="page"]{color:#0B4C84;box-shadow:inset 0 -3px 0 #0B4C84}
+}
+@media (max-width:374px){.lgo-n{font-size:17px!important}}
+@media (prefers-reduced-motion:reduce){.spm-p{animation:none}}
+/* FE-10: 印刷（FAX用の依頼書）に下のバー・メニューを出さない */
+@media print{.spb,.spm,.spmb{display:none!important}}
+/* /sp-chrome */
+.hn2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;font-size:16px;font-weight:700}.nv2{display:flex;align-items:center;min-height:48px;color:#031F39;text-decoration:none;box-shadow:inset 0 -3px 0 transparent}.nv2[aria-current="page"]{box-shadow:inset 0 -3px 0 #0B4C84}@media (hover:hover){.nv2:hover{box-shadow:inset 0 -3px 0 #0B4C84}.hb2:hover{background:#062F54}}.hb2{display:flex;align-items:center;min-height:48px;padding:0 20px;background:#0B4C84;color:#FFFFFF;text-decoration:none}@media (min-width:960px) and (max-width:1199px){.hn2{gap:4px 12px}.hn2 .ext{margin-left:3px}.hb2{padding:0 14px}}
+/* sp-sub: 下層ページ共通のスマホ・タブレット用 */
+.il{font-weight:700}
+.nw{white-space:nowrap}
+@media (max-width:359px){.nw{white-space:normal}}
+@media (max-width:959px){
+h1,h2,.h2,.kp{word-break:keep-all;overflow-wrap:anywhere}
+.ft a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:599px){
+.bt span[aria-hidden="true"]{animation:none}
+h1{font-size:24px!important}
+.h2{font-size:22px!important}
+.pt{padding-top:24px!important;padding-bottom:24px!important}
+.pt > p:last-child{font-size:16px!important;line-height:1.8!important}
+a.ti{padding:14px 4px;margin:-14px -4px}
+a.il{display:inline-flex;align-items:center;min-height:44px}
+.ss{padding-top:36px!important;padding-bottom:40px!important}
+.sc{padding-top:32px!important;padding-bottom:32px!important;gap:16px!important}
+.sc h2{font-size:20px!important}
+.sc .bt{flex:1 1 100%;justify-content:center}
+.sc > div:last-child{flex:1 1 100%;flex-direction:column}
+.fw{flex:1 1 100%!important;justify-content:center}
+}
+/* /sp-sub */
+/* sp-foot: 全ページ共通のフッター（トップの sp-main と同じ値。FE-18） */
+@media (max-width:959px){
+.ft-in{padding:32px 32px 16px!important;gap:20px!important}
+.ft-in > div,.ft-nav{flex-basis:100%!important}
+.ft-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px!important}
+.ft-nav a{min-height:48px!important;line-height:1.4}
+.ft-p a{display:flex!important}
+.ft-cp{padding:8px 32px 16px!important}
+.ft-fax{display:block;margin-left:0!important}
+}
+@media (max-width:599px){
+.ft-in{padding:28px 20px 12px!important}
+.ft-nav{grid-template-columns:1fr 1fr}
+.ft-w{grid-column:1/-1}
+.ft-cp{padding:8px 20px 16px!important}
+}
+/* /sp-foot */
+/* night-sub */
+/* claude_night_design_sub.css：下層ページ共通の磨き込み（2026-11-26 夜・下層ページ担当）
+   scripts/claude_apply_copy.py が下層8ページの最初の style 閉じタグの直前に足す（Main には入らない）。
+   1件ずつ S-xx で区切ってある。要らない番号は、その区切りごと消せばよい（ほかの番号は残る）。
+   内容と理由は research/claude_night_design_sub.md */
+
+/* S-01 ページの頭の帯を、トップの一番上と同じ紺の地にする。小見出し・H1・説明の大きさと余白を全ページでそろえる */
+div:has(> .pt){background:#062F54!important;border-bottom:0!important}
+.pt{padding-top:44px!important;padding-bottom:44px!important}
+.pt > p:first-of-type{margin:0 0 10px!important;font-size:15px!important;font-weight:700;letter-spacing:.1em;color:#B9D4EA!important}
+.pt h1{font-size:clamp(26px,3.4vw,36px)!important;line-height:1.4!important;color:#FFFFFF!important}
+.pt > p:last-of-type{margin-top:12px!important;color:#E3ECF3}
+.pt a{color:#FFFFFF!important;text-underline-offset:3px}
+.pt .bc{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin:-8px 0 14px;padding:0;list-style:none;font-size:14px;color:#B9D4EA}
+.pt .bc li{display:flex;align-items:center}
+.pt .bc li+li::before{content:"›";margin-right:8px;color:#7FA3C4}
+.pt .bc a{display:inline-flex;align-items:center;min-height:32px}
+@media (max-width:959px){.pt .bc a{min-height:44px}.pt .bc{margin:-12px 0 6px}}
+@media (max-width:599px){
+.pt{padding-top:24px!important;padding-bottom:28px!important}
+.pt > p:first-of-type{font-size:14px!important;margin-bottom:8px!important}
+.pt h1{font-size:24px!important}
+}
+@media print{div:has(> .pt){background:none!important}.pt h1,.pt p,.pt a{color:#031F39!important}}
+
+/* S-02 「会社概要・沿革」と「数字と輸送の実績」の切り替えを、PCでも頭の帯の下に出す（紺の帯につながるタブの形）。S-01 が前提 */
+.ptab{display:flex;align-items:flex-end;gap:4px;box-sizing:border-box;padding:0 max(40px,calc((100% - 1200px) / 2 + 40px));background:#062F54;border-bottom:0}
+.ptab a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font-size:16px;font-weight:700;line-height:1.4;color:#D6E4F0;text-decoration:none;text-align:center;background:rgba(255,255,255,.08);box-shadow:none}
+.ptab a[aria-current="page"]{background:#FFFFFF;color:#031F39;box-shadow:none}
+.ptab a:focus-visible{outline:3px solid #2E8B4E;outline-offset:-3px}
+@media (hover:hover){.ptab a:not([aria-current]):hover{background:rgba(255,255,255,.16);color:#FFFFFF}}
+div:has(> .pt):has(+ .ptab) .pt{padding-bottom:28px!important}
+@media (max-width:959px){
+.ptab{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 clamp(20px,5vw,40px)}
+.ptab a{padding:0 8px;font-size:15px}
+}
+@media (max-width:599px){div:has(> .pt):has(+ .ptab) .pt{padding-bottom:20px!important}.ptab{padding:0 12px}}
+
+/* S-03 仮置きの空欄 [ ] を、トップの車両欄と同じ点線の札にする（HTML で span.ph に包む必要あり：出力ファイルの H-01） */
+.ph{display:inline-block;padding:0 6px;background:#F4F7F9;border:1px dashed #B9C7D3;color:#55606A;line-height:1.5;text-indent:0}
+.pt .ph,.sc .ph,.ft .ph{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:inherit}
+td.n .ph{margin-right:2px}
+.ures-v .ph{margin-left:0;font-size:inherit;font-weight:inherit;color:#55606A}
+.kc .v .ph{margin:0;padding:0;border:0;background:none;color:inherit;font-size:inherit;line-height:inherit}
+
+/* S-04 送信完了・見つからないページ（中身が短いページ）は、PC・タブレットで画面の高さいっぱいにし、フッターを画面の下に付ける。中身は上下の中央 */
+@media (min-width:600px){
+div:has(> main.km){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+div:has(> main.km) > main.km{flex:1 0 auto;width:100%;align-content:center}
+main.km:has(> .dest){display:grid}
+}
+
+/* SP-06 footer phone (research/claude_night_sp.md): same as the top page (claude_night_design.css). Link rows 48 -> 44px and packed so the two short last links share a row; phone and FAX on one line; tighter spacing */
+@media (max-width:599px){
+.ft .ft-in{padding-top:24px!important;gap:12px!important;line-height:1.75!important}
+.ft .ft-p{display:flex;flex-wrap:wrap;align-items:center;column-gap:16px}
+.ft .ft-nav{grid-auto-flow:row dense}
+.ft .ft-nav a{min-height:44px!important}
+}
+/* /SP-06 */
+/* claude_night_design_Anzen.css：プライバシーポリシーの表を安全のページ（A-1）と同じ形にする（下層ページ担当）。内容は research/claude_night_design_sub.md */
+
+/* A-1 表を「数字と輸送の実績」の内訳の表と同じ形にする（縦の線と灰色の見出しをやめ、見出しの下に紺の2pxの線、行の間に1pxの線） */
+.st th,.st td{padding:12px 14px;border:0;border-bottom:1px solid #D8E1E8}
+.st thead th{background:none;font-size:14px;font-weight:700;color:#4F6475;border-bottom:2px solid #031F39}
+.st td.n{font-size:17px;white-space:nowrap}
+@media (max-width:599px){.st th,.st td{padding:10px 8px}.tw .st thead th:first-child{background:#FFFFFF}}
+/* /night-sub */
+
+/* brush2 */
+/* デザイナー班（brush2・11-26 昼）の CSS をまとめたもの。scripts/claude_brush2_merge.py で作る。元は parts/brush2/<担当>.css */
+
+/* A-01 全ページ：ヘッダーの電話番号と受付時間（1200px 以上で出す）。
+   1200px 以上のヘッダーの中身は、B-09（左右を中身の枠にそろえる）を当てても当てなくても幅 1120px になるので、その幅に1行で入る大きさにした。
+   トップと下層で、メニューの間隔・ボタンの幅・960〜1199px のロゴの大きさをそろえる（ページを移ってもメニューの位置が動かない） */
+.hd-tel{display:flex;flex-direction:column;justify-content:center;min-height:48px;color:inherit;text-decoration:none;line-height:1.3;white-space:nowrap}
+.hd-tel b{display:flex;align-items:center;gap:5px;font-size:17px;font-weight:700;letter-spacing:.02em}
+.hd-tel .ic{width:16px;height:16px;flex:none}
+.hd-tel span{font-size:13px;font-weight:500;opacity:.75}
+@media (max-width:1199px){.hd-tel{display:none}}
+@media (min-width:1200px){
+.hn{gap:4px 18px!important}
+.hn2{gap:4px 18px}
+.hd .hb{padding:0 19px!important}
+}
+@media (min-width:960px) and (max-width:1199px){
+.hd2{padding:10px 24px!important}
+.hd2 .lgo-n{font-size:20px!important}
+.hd2 .lgo svg{width:44px!important;height:44px!important}
+.hn{gap:4px 12px!important}
+.hd .hb{padding:0 13px!important}
+}
+
+/* A-02 全ページ：PC では下層ページもヘッダーを画面の上に残す（トップと同じ）。今いる場所の印 */
+@media (min-width:960px){
+.hd2{position:sticky;top:0;z-index:20;background:#FFFFFF}
+html{scroll-padding-top:88px}section[id]{scroll-margin-top:0}
+.nf{top:89px}
+}
+.nv2[aria-current="true"]{box-shadow:inset 0 -3px 0 #0B4C84}
+.hb2[aria-current]{background:#062F54;box-shadow:inset 0 -4px 0 #8DB0CF}
+
+/* A-03 全ページ：フッターのリンクを3つのまとまりに（600px 以上）。スマホは今の2列のまま、見出しは出さない */
+.ft-g3 .ft-h{margin:0 0 2px;font-size:14px;font-weight:700;letter-spacing:.08em;color:#9FB0BD}
+@media (min-width:600px){
+.ft-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:0 28px}
+.ft-g3 .ft-col{display:flex;flex-direction:column;min-width:0}
+}
+@media (min-width:960px){.ft-g3 a{min-height:38px!important}}
+@media (max-width:599px){
+.ft-g3 .ft-col{display:contents}
+.ft-g3 .ft-h{display:none}
+}
+
+/* A-03 スマホの開閉メニュー：2つ増やした分、1行を 52→48px（44px 以上は保つ） */
+.spm li a{min-height:48px}
+
+/* A-04 下層ページ：頭の帯の小見出しをパンくずに置き換える（.pt .bc の形は claude_night_design_sub.css の S-01 にある） */
+.pt .bcw{margin:0}
+.pt .bc li[aria-current]{color:#E3ECF3}
+@media screen{
+.pt > .bcw ~ p{margin:12px 0 0!important;font-size:17px!important;font-weight:400!important;letter-spacing:0!important;color:#E3ECF3!important}
+}
+@media screen and (max-width:599px){
+.pt > .bcw ~ p{font-size:16px!important;line-height:1.8!important}
+.pt .bc li[aria-current]{display:none}
+}
+@media print{.pt .bc,.pt .bc li{color:#031F39}}
+
+/* A-06 JRコンテナ：価格・在庫の表のすぐ下に、問い合わせの電話 */
+.kp-ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-top:16px;padding:12px 16px;border:1px solid #0B4C84;background:#FFFFFF;color:#0B4C84;text-decoration:none}
+.kp-ask span{display:flex;flex-direction:column;font-size:15px;font-weight:700;line-height:1.5;color:#031F39}
+.kp-ask small{font-size:13px;font-weight:400;color:#4F6475}
+.kp-ask b{display:flex;align-items:center;gap:6px;font-size:20px;white-space:nowrap}
+.kp-ask .ic{width:18px;height:18px;flex:none}
+@media (hover:hover){.kp-ask:hover{background:#F4F7F9}}
+@media print{.kp-ask{display:none}}
+
+/* A-07 相談フォーム：PC では右の「送ったあとの流れ」を画面に止める（書いている間も、流れと電話が見える） */
+@media (min-width:960px){.fm > aside.af{position:sticky;top:97px}}
+
+/* B-01 全ページ：見出し・短い題・ナビだけ「詰め組み」（palt）にして、字間を少しだけ戻す。本文は今のまま（全角の送り）
+   小見出し（見出しの上の青い小さい字）は字間を .08em にそろえる（いま 0・.08・.1em が混ざっている。大きさは今のまま：節の上 14px／箱の中 13px） */
+h1,h2,h3,.h2,
+.bz-t,.bz-ct,.kp,.rc-t,.blx-t,.cp-soc-t,.cp-num-d,.cv-name,.cv-short,.cv-tag,
+[data-sec=band] .bd:not([href^="tel"]) > span:last-child,.ar3-kunimi{font-feature-settings:"palt";letter-spacing:.04em}
+h1{letter-spacing:.02em}
+h2,.h2,.bz-t,.kp,.rc-t{letter-spacing:.03em}
+.h-eb,.lab,.cv-h,.blx-nh,
+[data-sec=fare] .fr-c > span:first-child > span:first-child,
+.rec > span:first-child > span:first-child,
+[data-sec=corp] > div > div:first-child > p:first-child,
+.cp-num-l,.cp-soc-i > span > span:first-child{letter-spacing:.08em!important}
+/* /B-01 */
+
+/* B-02 全ページ：見出しの段を「節 30（トップ）／ 26（下層の節・帯・箱の大きい題）／ 21・18（箱の題）」の4つに決める
+   トップ：一般貨物運送の題（30＝事業案内の見出しと同じだった）、運賃の帯（28）、採用の帯（36＝節の見出しより大きかった）を 26 に
+   下層：節の見出し 23（JRコンテナ）・28（会社概要・数字）・30（よくある質問）を 26 に。スマホはどれも 22 */
+@media (min-width:600px){
+.bz-t,[data-sec=fare] .kp,.rc-t{font-size:clamp(22px,2.4vw,26px)!important;line-height:1.45!important}
+.h2{font-size:clamp(22px,2.4vw,26px)}
+main:has(.kp-main) .sec h2{font-size:clamp(22px,2.4vw,26px)}
+[data-sec=faq] .naq-w > h2{font-size:clamp(22px,2.4vw,26px)!important}
+.rc-d{font-size:16px!important}
+}
+@media (max-width:599px){main:has(.kp-main) .sec h2{font-size:22px}}
+/* /B-02 */
+
+/* B-03 トップ：薄く敷く写真の色を抜いて紺に寄せる（色の強い仮の写真でも、3枚が1組に見える）。写真の差し替え後も同じ調子になる
+   しくみ：写真の層を background-blend-mode:luminosity にして、下の地の色（紺・灰青）の色みに写真の明るさだけを乗せる */
+[data-sec=biz] .bz-r > .bz-c{background-color:#3A5F80!important;background-blend-mode:normal,luminosity}
+[data-sec=biz] a.go.dkc{background-blend-mode:normal,luminosity}
+[data-sec=fare] a.fr-c{background-color:#3A5F80!important;background-blend-mode:normal,luminosity}
+/* /B-03 */
+
+/* B-04 トップ PC：事業案内の右の3つの箱の頭を、左の紺の箱の頭にそろえる（いまは右だけ見出しの高さから始まっている）
+   2列に並ぶ幅（1056px〜）だけ。右の箱の内側を少し詰めて、節の伸びを小さくする */
+@media (min-width:1056px){
+[data-sec=biz] .bz-r{margin-top:calc(1.5 * clamp(24px, 2.4vw, 30px) + 24px)}
+[data-sec=biz] .bz-r > .bz-c{padding:18px 22px 16px!important}
+[data-sec=biz] .bz-ds{margin-top:6px!important}
+[data-sec=biz] .bz-more{padding-top:6px!important}
+}
+/* /B-04 */
+
+/* B-05 トップ：線の太さを3つに決める（区切り 1px／表の頭 2px／箱の頭 3px）
+   車両紹介の大きい箱は、2px の青い枠を 1px の線にして頭に 3px の青（選んだタブの三角とつながる）。対応エリアの札の頭 4px → 3px */
+[data-sec=cars] .cv-panel{border:1px solid #D8E1E8;border-top:3px solid #0B4C84}
+.ar3-panel{border-top-width:3px}
+/* /B-05 */
+
+/* B-06 トップ PC：節の上下の余白を 64px にそろえる（いま 48・56・64 が混ざっている）。運賃の帯の節だけ 48px（帯そのものに内側の余白があるため）
+   スマホ・タブレットは今のまま */
+@media (min-width:960px){
+.bz-in,[data-sec=cars] > div,[data-sec=blog] > div,[data-sec=corp] > div,[data-sec=cta] > div{padding-top:64px!important;padding-bottom:64px!important}
+[data-sec=fare] > div{padding-top:48px!important;padding-bottom:48px!important}
+[data-sec=rec] > div{padding-bottom:64px!important}
+}
+/* /B-06 */
+
+/* B-07 全ページ PC・タブレット：リード文（一番上の説明・下層の頭の説明・相談の帯の説明）は文節の切れ目で改行する
+   「中心で｜す。」「相談で｜きます。」のような語の途中の改行をなくす。Chrome・Edge で効き、ほかのブラウザでは今のまま
+   スマホ（〜599px）は段が細く、行末まで埋める方が日本語の組みとして整うので今のまま */
+@media (min-width:600px){
+.h-ld,.ct-ld,.ar3-panel > p,.kp-main .kp-b > p:first-child{word-break:auto-phrase;text-wrap:pretty}
+}
+@media (min-width:960px){.pt > p:last-of-type{word-break:auto-phrase;text-wrap:pretty}} /* 下層の頭の説明は長いものがあり、タブレットでは1行増えるので PC だけ */
+/* /B-07 */
+
+/* B-08 JRコンテナ PC：中身の幅 960px を、ほかのページと同じ 1200px の枠いっぱいにする（右に 160px の空きが出ていた） */
+main:has(.kp-main) > div[style*="max-width"]{max-width:none!important}
+@media (min-width:960px){main:has(.kp-main) .kp-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+/* /B-08 */
+
+/* B-09 全ページ PC（1200px〜）：ヘッダーの左右の端を、中身の枠（1200px・内側 40px）にそろえる。1280 でロゴが中身より 40px 左に出ていた */
+@media (min-width:1200px){
+.hd2{padding-left:max(40px,calc((100% - 1200px) / 2 + 40px))!important;padding-right:max(40px,calc((100% - 1200px) / 2 + 40px))!important}
+}
+/* /B-09 */
+
+/* B-10 トップ：運賃の帯と採用の帯の内側の余白をそろえる（2つの帯の文字の頭が 6px ずれていた）。題を 26px にしたのに合わせて、丸い印を 68 → 56px */
+@media (min-width:600px){
+.rec{min-height:0;padding:clamp(24px,3.5vw,36px) clamp(24px,4vw,44px)}
+.rec-c{width:56px;height:56px}
+}
+/* /B-10 */
+
+/* B-11 JRコンテナ：大きさの表を、ほかのページの表（数字と輸送の実績・安全の取り組み）と同じ「横の罫だけ」にする
+   縦の罫と見出しの地の色をやめ、表の頭の下に 2px の紺。いまは このページの表だけ升目になっていた */
+.kp-tb th,.kp-tb td{border:0;border-bottom:1px solid #D8E1E8}
+.kp-tb thead th{background:none;border-bottom:2px solid #031F39}
+.kp-tb tbody th{background:none}
+/* /B-11 */
+
+/* B-12 運賃の目安・プライバシーポリシー：箇条の印（黒い丸）を、トップの車両欄・会社概要と同じ紺の小さい四角にそろえる */
+ul.pv-l,aside.ua > ul{list-style:none;padding-left:0!important}
+ul.pv-l > li,aside.ua > ul > li{position:relative;padding-left:16px}
+ul.pv-l > li::before,aside.ua > ul > li::before{content:"";position:absolute;left:1px;top:calc(.95em - 3px);width:6px;height:6px;background:#0B4C84}
+/* /B-12 */
+
+/* C-01 全ページ：スマホ・タブレットで、キーボード（外付け・スイッチ操作）で選んだ物が下の固定バー（57px）の裏に隠れないようにする。高さは変わらない */
+@media (max-width:959px){
+html{scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+
+/* C-02：採らない */
+
+/* C-03 全ページ：「視差効果を減らす」の設定のとき、ボタンの矢印を動かさない（Nanton Soudan Kanryo Anzen Kaiso では、キーボードで選ぶと矢印が止まらずに動いていた） */
+@media (prefers-reduced-motion:reduce){
+a span[aria-hidden="true"],button span[aria-hidden="true"]{animation:none!important}
+}
+
+/* C-04 全ページ：キーボードで選んだ時の枠を「緑3px・2px外」の1種類にそろえる（いまはブラウザ任せ・緑・枠の色が変わるだけ、の3通り）。
+   紺・青の地（トップの一番上・数字・相談の帯、下層の相談の帯、コンテナの電話の箱、フッター、下の固定バーの電話）では白にする。青 #0B4C84 の上の緑は 2.07:1 で見えない */
+:where(a[href],button,summary,[tabindex="0"]):focus-visible{outline:3px solid #2E8B4E;outline-offset:2px}
+:where([data-sec=hero],[data-sec=num],[data-sec=cta],section[style*="background: #0B4C84"],.kp-tel,.ft) :where(a[href],button):focus-visible{outline-color:#FFFFFF}
+.spb .spb-tel:focus-visible,.spm .spm-tel:focus-visible{outline-color:#FFFFFF}
+
+/* C-05 Nanton スマホ：答えの一文（いまは隠している .nsm）を、フォームを触っている間だけ下の固定バーのすぐ上に出しておく。
+   答えの箱が見えてきたら（スクロールに合わせて）消える。消す仕組みに対応しないブラウザでは、フォームの最後に1行残る（SP-07 の前と同じ見え方） */
+@media (max-width:599px){
+.nf .nsm{display:block!important;position:sticky;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:5;margin:0 -6px;padding:9px 12px;border:1px solid #D8E1E8;border-left:4px solid #0B4C84;box-shadow:0 4px 18px rgba(3,31,57,.18);margin-top:-6px;font-size:15px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nf .nsm .nsm-x{display:none}
+main.nm > div{timeline-scope:--nans}
+.nsum{view-timeline:--nans block;view-timeline-inset:0px 64px}
+@supports (animation-timeline:view()){
+.nf .nsm{animation:c05-out linear both;animation-timeline:--nans;animation-range:entry 0% entry 60%}
+}
+}
+@keyframes c05-out{to{opacity:0;visibility:hidden}}
+
+/* C-06 Soudan：積み降ろしの条件のチェック。枠を入力欄と同じ濃さ（#7A8C9C、3.47:1）にし、印を付けた行は紺の線と薄青の地・太字にする。チェックの箱は 20→22px。高さは変わらない */
+@media screen{
+.ck{border-color:#7A8C9C}
+.ck input{width:22px;height:22px}
+.ck:has(input:checked){border-color:#0B4C84;background:#EAF1F8;box-shadow:inset 4px 0 0 #0B4C84;font-weight:700;color:#031F39}
+.ck:has(input:focus-visible){outline:3px solid #2E8B4E;outline-offset:2px}
+}
+
+/* C-07 全ページ スマホ：メニューを開いたら、下の固定バーを暗幕の上に出したままにし、「メニュー」の所を × に変える（開いた所と同じ場所で閉じられる）。
+   メニューの下の方（電話・相談のボタン）がバーに隠れないよう、下に余白を足す */
+@media (max-width:959px){
+body:has(.spm.open) .spb{z-index:70}
+.spb button[aria-expanded="true"]{background:#EAF1F8;box-shadow:inset 0 3px 0 #0B4C84;color:#0B4C84}
+.spb button[aria-expanded="true"] .ic{visibility:hidden}
+.spb button[aria-expanded="true"]::before{content:"";position:absolute;top:8px;left:50%;width:22px;height:22px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B4C84' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center/22px no-repeat}
+.spb button{position:relative}
+.spm.open .spm-f{padding-bottom:calc(24px + 57px + env(safe-area-inset-bottom,0px))}
+}
+
+/* C-08 320幅（iPhone SE の「拡大表示」や、文字・表示を大きくした Android もこの幅になる）：ボタンの文字が1文字だけ次の行に落ちる所を直す */
+@media (max-width:359px){
+.spb a,.spb button{justify-content:flex-start;padding-top:6px;box-sizing:border-box;gap:1px;word-break:keep-all;text-align:center;line-height:1.1}
+.spb button[aria-expanded="true"]::before{top:6px}
+.seg3 .rb{font-size:14.5px!important;word-break:keep-all}
+.uq a.bt{padding:0 10px!important;font-size:15px!important}
+.chips .sg{padding:0 2px;font-size:14.5px;letter-spacing:-.01em;word-break:keep-all}
+.kd .rb{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.kd .rb-s{text-align:left}
+.cv-act .btn{gap:8px;padding:0 12px;font-size:15.5px}
+.nf .nsm{font-size:14.5px}
+}
+
+/* C-11：採らない */
+
+/* D-01 全ページ：絵の線の太さを3段にそろえる（画面上の太さ）
+   ・絵とピクトグラム（幅 90px 以上）：主線 2.4px・細線 1.2px（スマホ 2px・1px）。車両紹介の線画と、JRコンテナの使い道のピクトグラムが今この太さ
+   ・見出しの横のアイコン（幅 48px まで）：2px（スマホ 1.6px）
+   ・タブの小さい車（幅 60px）：1.6px
+   外れていた所：JRコンテナ主役の絵 5.0px／プレハブ 3.75px／コンテナの中の絵 3.45px／会社情報の棒グラフ 3.67px（PC）、
+   事業案内のアイコン 1.6px（スマホ 1.25px）、一般貨物の白い線画 スマホ 1.02px、タブの小さい車 1.22px（スマホ 1.06px）。
+   vector-effect:non-scaling-stroke で、枠の大きさが変わっても画面上の太さが変わらないようにする */
+.bz-r .bz-c svg:not(.ic) path[style],
+.cp-side svg:not(.ic) path,
+.ac svg path{vector-effect:non-scaling-stroke;stroke-width:2px!important}
+.kp-scene svg [style*="stroke-width: 1.3"],
+.kp-ph svg [style*="stroke-width: 1.6"],
+.tk [style*="stroke-width: 3"],
+.tk g[style*="stroke-width: 3"] circle{vector-effect:non-scaling-stroke;stroke-width:2.4px!important}
+.kp-scene svg [style*="stroke-width: .8"],
+.kp-scene svg [style*="stroke-width: .6"],
+.kp-ph svg [style*="stroke-width: 1.1"],
+.kp-ph svg [style*="stroke-width: .8"],
+.tk [style*="stroke-width: 2"]{vector-effect:non-scaling-stroke;stroke-width:1.2px!important}
+/* 一般貨物運送（紺の箱）の白い線画：PC 1.92→2.4px */
+.bz-art .ln.d1{stroke-width:1.62!important}
+.bz-art .ln.d2{stroke-width:.81!important}
+/* タブの小さい車：文字（16px の太字）の横で細すぎた。1.22→1.6px（スマホ 1.06→1.4px） */
+.cv-thumb [style*="stroke-width: 1.3"]{stroke-width:1.7!important}
+.cv-thumb [style*="stroke-width: .8"]{stroke-width:1!important}
+@media (max-width:599px){
+.kp-scene svg [style*="stroke-width: 1.3"],
+.tk [style*="stroke-width: 3"],
+.tk g[style*="stroke-width: 3"] circle,
+.kp-el .pi-m,.tk .pi-m{stroke-width:2px!important}
+.kp-scene svg [style*="stroke-width: .8"],
+.kp-scene svg [style*="stroke-width: .6"],
+.kp-el .pi-d,.tk .pi-d{stroke-width:1px!important}
+.bz-r .bz-c svg:not(.ic) path[style],
+.cp-side svg:not(.ic) path,
+.bz-c .pi-m{stroke-width:1.6px!important}
+.bz-c .pi-d{stroke-width:.9px!important}
+/* 一般貨物の白い線画はスマホで 112px に縮むので、1.02→1.6px */
+.bz-art .ln.d1{stroke-width:2.03!important}
+.bz-art .ln.d2{stroke-width:1.01!important}
+}
+/* /D-01 */
+
+/* D-02 Konpure：JRコンテナ（12フィート）の主役の枠。小さな扉の絵（線 5px）を、車両紹介と同じ「横から見た図＋寸法線＋地面」に（HTML の置き換えは D.md）。
+   絵は枠いっぱいに置き、地面の帯を枠の端まで出す。地の色を車両紹介の線画の面と同じ #F4F7F9 に */
+.kp-main .kp-ph{background-color:#F4F7F9}
+.kp-main .kp-ph svg.kp-el{left:0;top:0;width:100%;height:100%;transform:none}
+/* スマホでは「写真を撮って入れます」の札がコンテナの右下の角に掛かるので、小さくして地面の帯の中に収める */
+@media (max-width:599px){.kp-main .kp-ph small{right:4px;bottom:4px;font-size:12px;line-height:1.5}}
+/* /D-02 */
+
+/* D-04：採らない */
+
+/* D-06 Konpure：コンテナの中の絵で、しまった物（棚・箱・自転車・タイヤ・工具箱）を緑にする。
+   トップの増トン車の線画の「かご台車＝緑」、送信完了ページの「荷物＝緑」と同じ決まり。コンテナは紺のまま */
+.kp-scene svg > :nth-child(n+13){color:#2E8B4E}
+/* /D-06 */
+
+/* D-07 Main：対応エリアの地図。PC で地図の出典の帯が右下の「千葉県」の文字を隠していた。出典を左下（パネルの下）へ移す */
+@media (min-width:960px){
+.ar3-src{right:auto!important;left:max(20px, calc((100% - 1200px) / 2 + 40px))!important}
+}
+/* /D-07 */
+
+/* E-01 Main：一番上と下の帯は、JS を待たずに CSS の動きだけで出す。
+   いまは .rv .it{opacity:0} で、JS が .in を付けるまで見出し・説明・ボタンが透明のまま。
+   JS が遅れても（SWELL の遅延読み込み）止まっても、最初の画面が空にならないようにする。動きの順と速さは今と同じ */
+@keyframes e01in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rv[data-sec=hero] .it,.rv[data-sec=band] .it{opacity:1;transform:none;transition:none;animation:e01in .4s ease both;animation-delay:calc(.05s + var(--i,0)*.08s)}
+@media (prefers-reduced-motion:reduce){.rv[data-sec=hero] .it,.rv[data-sec=band] .it{animation:none}}
+/* 印刷では、まだ画面に入っていない欄も出す */
+@media print{.rv .it{opacity:1;transform:none}}
+
+/* E-04 Konpure：20フィートの写真を CSS の背景から img にしたときの形（HTML の置き換えとセット。置き換える前は何も変わらない） */
+.kp-ph > img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* E-06：採らない */
+
+/* Ar2-01 下層8ページ：頭の帯の説明文の字間を 0 に戻す。
+   打ち消すもの：B-01 の .pt > p:first-of-type{letter-spacing:.08em!important} が説明文に当たっていた
+   （A-04 で小見出しの p をパンくずに替えたので、説明文が「最初の p」になった。A-04 の .pt > .bcw ~ p は B-01 と同じ強さで、後ろの B-01 が勝っていた）。
+   nav を足して強さを上げたので、どの順に並んでも効く */
+@media screen{.pt > nav.bcw ~ p{letter-spacing:0!important}}
+
+/* Ar2-02 全ページ PC：ヘッダーのメニューの字を、トップと下層で同じにし、ロゴとの間をあける。
+   打ち消すもの：B-01 の .hn > a{letter-spacing:.04em}（トップだけに当たり、下層の .hn2 > a には当たらず、ページを移るとメニューが 13px 動いていた）、
+   A-01 の 1200px 以上の間隔 18px。詰め組みは B-01 の狙いどおり両方に掛け、字間を .02em、間隔を 16px にする。
+   ロゴとメニューの間は、トップ 28px・下層 41px → どちらも 51px */
+.hn > a,.hn2 > a{font-feature-settings:"palt";letter-spacing:.02em}
+@media (min-width:1200px){
+.hn{gap:4px 16px!important}
+.hn2{gap:4px 16px}
+}
+
+/* Ar2-03 下層（スマホ 599px 以下）：親のないページでは、パンくずが「トップ」1つだけになるので出さない（ロゴでトップへ戻れる）。
+   運賃の目安・JRコンテナ・相談フォーム・会社概要・プライバシーが対象。親のある何トン車・数字・安全は「トップ › 親」を残す。
+   A-04 のスマホの決まり（最後の「このページ」を隠す）に足すもの */
+@media screen and (max-width:599px){.pt .bcw:not(:has(li:nth-child(3))){display:none}}
+
+/* Br2-01 全ページ PC（960px〜）：トップの「輸送の相談」ボタンの高さを、下層と同じ 48px にする。
+   トップのボタン（.hb）だけ 1px の線が箱の外に付き 50px、下層（.hb2）は 48px で、ページを移ると 1px 上下に動いていた。
+   メニューの字の違い（B-01 の .hn > a がトップだけに当たっていた件）は Ar2-02 が直すので、ここでは足さない。
+   幅は A-01 の左右 19px＋線 1px で、下層の 20px と同じになる */
+.hd .hb{box-sizing:border-box}
+/* /Br2-01 */
+
+/* Br2-03 全ページ：詰め組みの抜けを埋める（ボタン・タブ・文字のリンク・パンくず）と、短い題の折り返し。
+   B-01 は見出しとナビだけで、ボタン・タブが全角送りのままだった。H1「会社概要・沿革」（詰め）のすぐ下のタブ「会社概要・沿革」（全角送り）、
+   相談の帯の見出し「輸送のご相談・お見積もり」（詰め）のすぐ下のボタン「輸送の相談・見積もりの依頼」（全角送り）で、同じ「・」の空きが並んで違っていた。
+   パンくず（13px）も、すぐ下の H1 と同じ詰め組みにする。
+   字間は足さない（詰め組みだけ）ので、幅は変わらないか狭くなるだけで、新しく折り返す所は出ない。
+   フッターのリンクは外した（スマホで「見積もりの依｜頼」と折れ方が悪くなる） */
+:is(.bt,.btn,.gw,.lnk,.fw,.cpb,.pr,.il,.utel,.ptab a,.cv-tab,.kp-ask span,.pt .bc){font-feature-settings:"palt"}
+/* 短い題は、行の長さをそろえて折る（「雇用に取り｜組んでいます」→「目指す人の｜雇用に取り組んでいます」、「増トン・｜大型ほか」→「パワーゲート付き｜増トン・大型ほか」）。
+   Chrome・Edge は文節でも切る */
+.cp-soc-t,[data-sec=band] .bd > span:nth-child(2){text-wrap:balance}
+.cp-soc-t{word-break:auto-phrase}
+/* 送信完了：説明文の最後の行が「い。」の1字だけになっていた。最後の行を短くしすぎない＋ PC・タブレットは文節で折る（「電話か｜メールで」「へお電話ください。」） */
+main.km p{text-wrap:pretty}
+@media (min-width:600px){main.km p{word-break:auto-phrase}}
+/* /Br2-03 */
+
+/* Br2-04 全ページ：フッターの組み。
+   ・PC（マウスの時）：左の住所の塊で、電話のリンクだけ高さ 44px の箱になり、1行目の上下だけ空いていた（行の間 35px と 27px が混ざる）。
+     マウスの時は箱を外して、行の間を 27px にそろえる。指で触る画面は 44px のまま（Cr2-04 の pointer:coarse の考え方と同じ）
+   ・住所の塊とリンクの3列が縦に積まれる幅（600〜1063px）：間が 28px しかなく、リンクの行の間（38〜48px）より狭いので、
+     列の見出し「輸送のご依頼」などが住所の続きに見えていた。細い線を1本入れて、上下 28px で分ける。
+     スマホ（〜599px）は列の見出しがなく、リンクの行（44px）の中で字が下がる分の空きがあるので触らない（高さを増やさない） */
+@media (min-width:960px) and (hover:hover) and (pointer:fine){
+.ft-in > div:first-child a[href^="tel:"]{min-height:0!important}
+}
+@media (min-width:600px) and (max-width:1063px){
+.ft-g3{padding-top:28px;border-top:1px solid rgba(159,176,189,.28)}
+}
+/* /Br2-04 */
+
+/* Br2-05 トップ PC・タブレット：車両紹介の「仕様（目安）」の左の列の幅を決める。
+   いまは左の列が中の一番長い字（注記）に合わせて伸び（auto）、タブを替えると値の頭が 116 → 176 → 207px と動き、
+   軽貨物車では「約1.91m × 1.38m × 1.24m」の「× 1.24m」だけが次の行に落ちていた。
+   左の列を 120px に決め（増トン・大型の今の 116px とほぼ同じ）、注記（長さ×幅×高さ…）は詰め組みにして文節で2行に折る。
+   スマホはもとから 6.4em で決まっているので触らない */
+@media (min-width:600px){
+[data-sec=cars] .cv-spec{grid-template-columns:120px minmax(0,1fr)}
+[data-sec=cars] .cv-u{font-feature-settings:"palt";word-break:auto-phrase}
+}
+/* /Br2-05 */
+
+/* Cr2-01 全ページ：キーボードで選んだ時の枠（C-04）の抜けを直す
+   ・下層の頭の帯（A-04 のパンくず）と、会社情報・数字のタブは紺 #062F54 の地なので白にする。選んでいないタブの上の緑は 2.55:1 で見えにくかった。
+     選んでいるタブ（白い地）は今の緑のまま
+   ・トップ PC：一番上の画面の下の帯（4つの入口）は、すぐ下の対応エリアの欄に枠の下辺が隠れる → 枠を内側に引く（ブログの一覧と同じ -3px）
+   ・トップ スマホ：ブログの最初の記事は、内側の枠の左右が写真に隠れる → 外側に出す（左右に 20px の余白があるので収まる） */
+:where(.pt) :where(a[href]):focus-visible{outline-color:#FFFFFF}
+.ptab a:not([aria-current]):focus-visible{outline-color:#FFFFFF}
+[data-sec=band] a.rw:focus-visible{outline-offset:-3px}
+@media (max-width:599px){.blx .blx-f:focus-visible{outline-offset:2px}}
+
+/* Cr2-02 359px以下：1文字だけ次の行に落ちる所（C-08 の抜けと、A-03 でフッターに増えたリンク）
+   ・フッターのリンク（全ページ）：「プライバシーポリシ／ー」「この荷物は何トン／車？」→ 列の間 16→12px・文字 14→13.5px（字間 -0.02em）
+   ・トップの一番上の画面：「対応エリアを見／る」→ 文字 15→14.5px、矢印を出さない（2つとも）
+   ・会社概要の営業所：「地図で見／る」→ 矢印との間と左右の余白を詰める
+   ・相談フォーム：「降ろし地にフォークリフトがあ／る」→ チェックの行の左右の余白と、箱と文字の間を 2px ずつ詰める
+   599px以下：JRコンテナの大きさの表の頭「長さ×幅×高／さ」（320〜390 で出る）→ 「長さ×幅×／高さ」で折る */
+@media (max-width:359px){
+.ft .ft-nav{column-gap:12px!important}
+.ft .ft-nav a{font-size:14.5px;letter-spacing:-.02em}
+[data-sec=hero] a.bt{font-size:15.5px!important}
+[data-sec=hero] a.bt span[aria-hidden="true"]{display:none}
+.ocb .go{gap:8px!important;padding-left:12px!important;padding-right:12px!important}
+.ck{padding:0 10px;gap:8px}
+}
+@media (max-width:599px){.kp-tb tbody th span{word-break:keep-all}}
+
+/* Cr2-03 会社概要：事業内容の「コンテナ・プレハブの販売」（A-10 で足したリンク）は、行の中で高さ17pxしかない。
+   見た目と行の高さは変えずに、押せる範囲だけ上下に 13px ずつ広げる（44px 近く）。上下の行は文字だけなので重ならない */
+dd li > a[href="Konpure.html"]{position:relative}
+dd li > a[href="Konpure.html"]::after{content:"";position:absolute;left:0;right:0;top:-13px;bottom:-13px}
+
+/* Cr2-04 960px以上でも指で触れる画面（iPad の横向き、タッチの付いたノート）：フッターのリンクの高さを 38→44px に戻す。
+   A-03 の 38px（マウス向け）はそのまま。マウスだけの PC は変わらない */
+@media (min-width:960px) and (pointer:coarse){.ft-g3 a{min-height:44px!important}}
+
+/* Dr2-01：採らない */
+
+/* Dr2-02 Konpure：JRコンテナ（12フィート）の主役の絵。B-08（中身を 1200px に）と A-06（電話の箱）で枠が大きく・縦長になり、
+   寸法の文字が PC 1280 で 18.7px（箱の題 18px より大きい）、768 では枠が縦長（321×436）で絵が宙に浮いていた。
+   ・文字を 14px 前後に戻す（SVG の中の文字は枠に合わせて伸びるので、幅ごとに大きさを決める）。600px 未満と 600〜959px は今の 4px のまま（10〜11px）
+   ・地面を枠の下にそろえるのは HTML（preserveAspectRatio="xMidYMax meet"）。D_r2.md の Dr2-02 */
+@media (min-width:1200px){.kp-el text{font-size:3px}}
+@media (min-width:960px) and (max-width:1199px){.kp-el text{font-size:3.5px}}
+/* /Dr2-02 */
+
+/* Dr2-03 Main：会社情報の「社会貢献」のアイコンを手の絵（HTML の置き換えは D_r2.md）にしたので、スマホの大きさを 36×45 → 36×36 に（縦長のリボン用の枠だった） */
+@media (max-width:599px){.cp-soc svg{height:36px!important}}
+/* /Dr2-03 */
+
+/* Dr2-04 Konpure：プレハブの枠を、JRコンテナの主役の枠と同じ「薄い地＋地面の帯＋その上に立つ絵」にする。
+   20フィートは写真（E-04 で img）になり、プレハブだけ灰色の箱に小さな絵が浮いていた。絵は 150→200px（スマホ 170px）、線は D-01 のまま 2.4px。
+   絵の地面の線は帯の上の線と重なるので消す */
+.kp-cards .kp-ph:has(> svg){background:linear-gradient(to top,#EAEFF4 0,#EAEFF4 20%,#B9C7D3 20%,#B9C7D3 calc(20% + 1px),#F4F7F9 calc(20% + 1px))}
+.kp-cards .kp-ph:has(> svg) svg{top:auto;bottom:calc(20% - 7.8px);width:200px;height:auto;transform:translateX(-50%)}
+.kp-cards .kp-ph:has(> svg) svg path:first-child{display:none}
+@media (max-width:599px){.kp-cards .kp-ph:has(> svg) svg{width:170px;bottom:calc(20% - 6.6px)}}
+/* /Dr2-04 */
+
+/* Er2-02 全ページ PC：ヘッダーの高さを1つの値（--mc-hd）にして、そこから「飛び先の上の余白」「何トン車の入力欄」「相談フォームの右の流れ」の止まる位置を出す。
+   打ち消すもの：A-02 の html{scroll-padding-top:88px}・.nf{top:89px}、A-07 の .fm > aside.af{top:97px}（どれも今と同じ値になるので、見た目は変わらない）。
+   本番では --mc-hd を SWELL の追従ヘッダーの高さにするだけで3か所がそろう */
+:root{--mc-hd:73px}
+@media (min-width:960px){
+html{scroll-padding-top:calc(var(--mc-hd) + 15px)}
+.nf{top:calc(var(--mc-hd) + 16px)}
+.fm > aside.af{top:calc(var(--mc-hd) + 24px)}
+}
+/* 同じく、スマホ・タブレットの下の固定バーの高さ（57px＝56px＋上の線）を --mc-bar にする。
+   打ち消すもの：sp-chrome の .ft{padding-bottom:72px}、C-01 の html{scroll-padding-bottom:72px}、C-05 の .nf .nsm{bottom:62px}、C-07 の .spm.open .spm-f{padding-bottom:24px+57px}（どれも今と同じ値） */
+:root{--mc-bar:57px}
+@media (max-width:959px){
+.ft{padding-bottom:calc(var(--mc-bar) + 15px + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-bottom:calc(var(--mc-bar) + 15px + env(safe-area-inset-bottom,0px))}
+.spm.open .spm-f{padding-bottom:calc(24px + var(--mc-bar) + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:599px){.nf .nsm{bottom:calc(var(--mc-bar) + 5px + env(safe-area-inset-bottom,0px))}}
+
+/* Er2-03：採らない */
+
+/* ブログ（claude_blog_pages.py） */
+.bgl-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14px;line-height:1.5}
+.bgl-d{color:#4F6475;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.bgl-c{padding:1px 8px;background:#EAF1F8;color:#0B4C84;font-size:13px;font-weight:700}
+.bgl-th{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#E6ECF1}
+.bgl-th img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.bgl-th::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(3,31,57,.08);pointer-events:none}
+/* 写真のない記事：会社のマークを薄く出す（a の中の aria-hidden の span は inline-block になる決まりがあるので、ここは強めに当てる） */
+.bgl-th > .bgl-no{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#EEF2F6 0 10px,#E9EEF3 10px 20px);color:#C3CFDA}
+.bgl-no svg{width:28%;max-width:72px;height:auto}
+.bgl-t{display:block;font-weight:700;color:#031F39;word-break:auto-phrase;text-wrap:pretty;font-feature-settings:"palt";letter-spacing:.04em}
+.ar-w{display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px 56px}
+.ar{flex:1 1 600px;min-width:0;max-width:760px}
+.ar-side{flex:1 1 300px;min-width:0;max-width:360px}
+.ar-w > .memo{flex:1 1 100%;margin-top:8px}
+.ar-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 10px;font-size:15px;line-height:1.6}
+.ar-meta time{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.ar-cat{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid currentColor;color:inherit;font-size:14px;font-weight:700;text-decoration:none}
+.ar-cat:hover{color:inherit;text-decoration:underline}
+.ar-body{font-size:17.5px;line-height:2}
+.ar-body p{margin:0 0 28px}
+.ar-box{padding:20px 26px;border:1px solid #D8E1E8;border-left:4px solid #0B4C84;background:#F7FAFC}
+.ar-fig{margin:0 0 32px}
+.ar-fig img{display:block;width:100%;height:auto;border:1px solid #D8E1E8}
+.ar-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:8px;padding-top:28px;border-top:1px solid #D8E1E8}
+.ar-nav a{display:block;padding:14px 18px;border:1px solid #D8E1E8;background:#FFFFFF;color:inherit;text-decoration:none}
+.ar-nav a:hover{border-color:#0B4C84}
+.ar-nav a:hover .bgl-t{text-decoration:underline;text-underline-offset:4px}
+.ar-next{text-align:right}
+.ar-l{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#0B4C84}
+.ar-nav .bgl-t{margin-top:4px;font-size:16px;line-height:1.6}
+.ar-back{margin:28px 0 0}
+.ar-back .bt{display:inline-flex;align-items:center;gap:16px;min-height:52px;padding:0 24px;background:#0B4C84;color:#FFFFFF;font-size:16px;font-weight:700;text-decoration:none}
+.ar-back .bt:hover{background:#062F54;color:#FFFFFF}
+.ar-h{margin:0;padding-bottom:10px;border-bottom:2px solid #062F54;font-size:17px;font-weight:700;color:#031F39}
+.ar-sl,.ar-cl{list-style:none;margin:0 0 32px;padding:0}
+.ar-sl li{border-bottom:1px solid #D8E1E8}
+.ar-si{display:flex;align-items:flex-start;gap:12px;padding:12px 0;color:inherit;text-decoration:none}
+.ar-si .bgl-th{flex:0 0 96px}
+.ar-sb{display:block;flex:1 1 0;min-width:0;font-size:14px}
+.ar-si .bgl-t{margin-top:2px;font-size:15.5px;line-height:1.55}
+.ar-si:hover .bgl-t{text-decoration:underline;text-underline-offset:3px}
+.ar-cl{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
+.ar-cl a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #B9C7D3;color:#0B4C84;font-size:14.5px;font-weight:700;text-decoration:none}
+.ar-cl a:hover{border-color:#0B4C84}
+.ar-nav a:focus-visible,.ar-si:focus-visible,.ar-cl a:focus-visible,.ar-cat:focus-visible{outline:3px solid #2E8B4E;outline-offset:2px}
+@media (max-width:599px){
+.ar-w{gap:24px}
+.ar-body{font-size:17px;line-height:1.95}
+.ar-box{padding:16px 18px}
+.ar-nav{grid-template-columns:minmax(0,1fr);gap:10px}
+.ar-next{text-align:left}
+.ar-back .bt{display:flex;justify-content:center}
+.ar-cl a{min-height:44px}
+.ar-cat{min-height:44px}
+}
+.hb:hover,.hb:focus-visible,.hb2:hover,.hb2:focus-visible{color:#FFFFFF!important}
+header.hd2{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85)!important;-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+@media (min-width:960px){.hn,.hn2{font-size:17px!important}}
+.dv{--h:130px;--r:9.84615;position:relative;height:var(--h);overflow:hidden;
+  background:linear-gradient(to bottom,var(--from) calc(100% - 3px),var(--to) calc(100% - 3px));
+  pointer-events:none}
+.dv--edge{--h:40px;--r:32}
+.dv>.dv-art{position:absolute;left:50%;bottom:0;display:block;height:var(--h);
+  width:calc(var(--h) * var(--r));margin-left:calc(var(--h) * var(--r) / -2);overflow:visible}
+.dv + section[data-sec]{border-top:0!important}
+@media (min-width:960px){
+  .dv--lap{z-index:1;margin-top:-48px;
+    background:linear-gradient(to bottom,transparent calc(100% - 3px),var(--to) calc(100% - 3px))}
+}
+@media (max-width:600px){
+  .dv{--h:100px;--dv-sp:none;--dv-far:#9FB6CB;--dv-far-d:#5F86A6}
+  .dv--edge{--h:28px}
+  .dv .dv-pc{display:none}
+}
+.dv-js .dv-mv{opacity:0;transform:translateX(-28px)}
+.dv-js .dv-up{opacity:0;transform:translateY(10px)}
+.dv-js .dv-gate{transform:translateY(-10.1px)}  
+.dv-js .dv-arm{transform:scaleY(.12)}
+.dv-js.is-in .dv-mv,.dv-js.is-in .dv-up{opacity:1;transform:none;
+  transition:opacity .2s ease-out,transform .6s cubic-bezier(.2,.75,.25,1);
+  transition-delay:calc(var(--i,0) * 50ms)}
+.dv-js.is-in .dv-gate,.dv-js.is-in .dv-arm{transform:none;
+  transition:transform .7s cubic-bezier(.45,0,.25,1) .15s}
+.dv .dv-arm{transform-box:fill-box;transform-origin:50% 0}
+@media (prefers-reduced-motion:reduce){
+  .dv .dv-mv,.dv .dv-up,.dv .dv-gate,.dv .dv-arm{opacity:1!important;transform:none!important;transition:none!important}
+}
+.dv .dv-far{stroke:var(--dv-far,#B4C6D6)}
+.dv-fard{stroke:var(--dv-far-d,#3F6A90)}
+.dv-a-cta{--from:#0B4C84;--to:#071A29}
+.dv--ft{margin-bottom:0}
+.dv--ft + footer.ft{margin-top:0;border-top:0}
+.dv-a-ctaw{--from:#FFFFFF;--to:#071A29}
+/* dv-draw：区切りの絵が描かれていく動き（scripts/claude_dv_draw.py）
+   見直し（review_v46.md）を受けて：浮かび上がりは終わりの値を書かない（形の opacity 属性を上書きしない。M1）、
+   ⑥のゲートと台車は描き終わるころに浮かび上がってから下りる（M2）、画面の幅ごとに見える範囲を左から右へ・長い線は同じ速さで（M3）、
+   短い線の丸い端の点が描く前に見えないよう、点線の隙間を広く */
+.dv-draw .dw{stroke-dasharray:1 2;stroke-dashoffset:1.5}
+.dv-draw:not(.is-in) .dwf{fill-opacity:0}
+.dv-draw:not(.is-in) .dwo{opacity:0}
+.dv-draw.is-in .dw{animation:dvDw 1.6s cubic-bezier(.3,.55,.35,1) var(--d,0s) forwards}
+.dv-draw.is-in .dw.dwf{animation:dvDw 1.6s cubic-bezier(.3,.55,.35,1) var(--d,0s) forwards,dvFf .8s ease-out calc(var(--d,0s) + 1.05s) both}
+.dv-draw.is-in .dwo{animation:dvFo .8s ease-out calc(var(--d,0s) + .65s) both}
+.dv-draw.is-in .dw.dwl{animation-name:dvDw;animation-timing-function:linear;animation-fill-mode:both}
+.dv-draw.is-in .dv-mv,.dv-draw.is-in .dv-up{transition-delay:.25s}
+.dv-draw .dv-gate,.dv-draw .dv-arm{opacity:0}
+.dv-draw.is-in .dv-gate,.dv-draw.is-in .dv-arm{opacity:1;transition:opacity .45s ease-out .25s,transform .9s cubic-bezier(.45,0,.25,1) 1s}
+@keyframes dvDw{to{stroke-dashoffset:0}}
+@keyframes dvFf{from{fill-opacity:0}}
+@keyframes dvFo{from{opacity:0}}
+.dw0{--d:0.00s}.dw1{--d:0.00s}.dw2{--d:0.00s}.dw3{--d:0.00s}.dw4{--d:0.00s}.dw5{--d:0.09s}.dw6{--d:0.18s}.dw7{--d:0.27s}.dw8{--d:0.36s}.dw9{--d:0.45s}.dw10{--d:0.54s}.dw11{--d:0.63s}.dw12{--d:0.72s}.dw13{--d:0.81s}.dw14{--d:0.90s}.dw15{--d:0.98s}.dw16{--d:1.07s}.dw17{--d:1.16s}.dw18{--d:1.25s}.dw19{--d:1.34s}.dw20{--d:1.43s}.dw21{--d:1.52s}.dw22{--d:1.61s}.dw23{--d:1.70s}.dw24{--d:1.79s}.dw25{--d:1.88s}.dw26{--d:1.97s}.dw27{--d:2.06s}.dw28{--d:2.15s}.dw29{--d:2.24s}.dw30{--d:2.32s}.dw31{--d:2.41s}.dw32{--d:2.50s}.dw33{--d:2.59s}.dw34{--d:2.68s}.dw35{--d:2.77s}.dw36{--d:2.80s}.dw37{--d:2.80s}.dw38{--d:2.80s}.dw39{--d:2.80s}
+@media (min-width:601px) and (max-width:1439px){.dw0{--d:0.00s}.dw1{--d:0.00s}.dw2{--d:0.00s}.dw3{--d:0.00s}.dw4{--d:0.00s}.dw5{--d:0.00s}.dw6{--d:0.00s}.dw7{--d:0.00s}.dw8{--d:0.00s}.dw9{--d:0.00s}.dw10{--d:0.01s}.dw11{--d:0.12s}.dw12{--d:0.24s}.dw13{--d:0.35s}.dw14{--d:0.47s}.dw15{--d:0.58s}.dw16{--d:0.70s}.dw17{--d:0.81s}.dw18{--d:0.93s}.dw19{--d:1.04s}.dw20{--d:1.16s}.dw21{--d:1.27s}.dw22{--d:1.39s}.dw23{--d:1.50s}.dw24{--d:1.62s}.dw25{--d:1.73s}.dw26{--d:1.85s}.dw27{--d:1.96s}.dw28{--d:2.08s}.dw29{--d:2.19s}.dw30{--d:2.20s}.dw31{--d:2.20s}.dw32{--d:2.20s}.dw33{--d:2.20s}.dw34{--d:2.20s}.dw35{--d:2.20s}.dw36{--d:2.20s}.dw37{--d:2.20s}.dw38{--d:2.20s}.dw39{--d:2.20s}}
+@media (max-width:600px){.dw0{--d:0.00s}.dw1{--d:0.00s}.dw2{--d:0.00s}.dw3{--d:0.00s}.dw4{--d:0.00s}.dw5{--d:0.00s}.dw6{--d:0.00s}.dw7{--d:0.00s}.dw8{--d:0.00s}.dw9{--d:0.00s}.dw10{--d:0.00s}.dw11{--d:0.00s}.dw12{--d:0.00s}.dw13{--d:0.00s}.dw14{--d:0.00s}.dw15{--d:0.00s}.dw16{--d:0.07s}.dw17{--d:0.29s}.dw18{--d:0.51s}.dw19{--d:0.74s}.dw20{--d:0.96s}.dw21{--d:1.19s}.dw22{--d:1.41s}.dw23{--d:1.63s}.dw24{--d:1.70s}.dw25{--d:1.70s}.dw26{--d:1.70s}.dw27{--d:1.70s}.dw28{--d:1.70s}.dw29{--d:1.70s}.dw30{--d:1.70s}.dw31{--d:1.70s}.dw32{--d:1.70s}.dw33{--d:1.70s}.dw34{--d:1.70s}.dw35{--d:1.70s}.dw36{--d:1.70s}.dw37{--d:1.70s}.dw38{--d:1.70s}.dw39{--d:1.70s}}
+@media (max-width:600px){.dv-draw .dw:not(.dwl).dw0,.dv-draw .dw:not(.dwl).dw1,.dv-draw .dw:not(.dwl).dw2,.dv-draw .dw:not(.dwl).dw3,.dv-draw .dw:not(.dwl).dw4,.dv-draw .dw:not(.dwl).dw5,.dv-draw .dw:not(.dwl).dw6,.dv-draw .dw:not(.dwl).dw7,.dv-draw .dw:not(.dwl).dw8,.dv-draw .dw:not(.dwl).dw9,.dv-draw .dw:not(.dwl).dw10,.dv-draw .dw:not(.dwl).dw11,.dv-draw .dw:not(.dwl).dw12,.dv-draw .dw:not(.dwl).dw25,.dv-draw .dw:not(.dwl).dw26,.dv-draw .dw:not(.dwl).dw27,.dv-draw .dw:not(.dwl).dw28,.dv-draw .dw:not(.dwl).dw29,.dv-draw .dw:not(.dwl).dw30,.dv-draw .dw:not(.dwl).dw31,.dv-draw .dw:not(.dwl).dw32,.dv-draw .dw:not(.dwl).dw33,.dv-draw .dw:not(.dwl).dw34,.dv-draw .dw:not(.dwl).dw35,.dv-draw .dw:not(.dwl).dw36,.dv-draw .dw:not(.dwl).dw37,.dv-draw .dw:not(.dwl).dw38,.dv-draw .dw:not(.dwl).dw39{stroke-dasharray:none;animation:none}.dv-draw .dwo.dw0,.dv-draw .dwo.dw1,.dv-draw .dwo.dw2,.dv-draw .dwo.dw3,.dv-draw .dwo.dw4,.dv-draw .dwo.dw5,.dv-draw .dwo.dw6,.dv-draw .dwo.dw7,.dv-draw .dwo.dw8,.dv-draw .dwo.dw9,.dv-draw .dwo.dw10,.dv-draw .dwo.dw11,.dv-draw .dwo.dw12,.dv-draw .dwo.dw25,.dv-draw .dwo.dw26,.dv-draw .dwo.dw27,.dv-draw .dwo.dw28,.dv-draw .dwo.dw29,.dv-draw .dwo.dw30,.dv-draw .dwo.dw31,.dv-draw .dwo.dw32,.dv-draw .dwo.dw33,.dv-draw .dwo.dw34,.dv-draw .dwo.dw35,.dv-draw .dwo.dw36,.dv-draw .dwo.dw37,.dv-draw .dwo.dw38,.dv-draw .dwo.dw39{animation:none}}
+@media (prefers-reduced-motion:reduce){.dv-draw .dw{stroke-dasharray:none!important}.dv-draw .dw,.dv-draw .dwf,.dv-draw .dwo{animation:none!important}}
+.dv-draw.is-in .dw.dwLctaw1{animation-duration:5.92s;animation-delay:-0.48s}
+@media (min-width:601px) and (max-width:1439px){.dv-draw.is-in .dw.dwLctaw1{animation-duration:5.00s;animation-delay:-0.86s}}
+@media (max-width:600px){.dv-draw.is-in .dw.dwLctaw1{animation-duration:3.60s;animation-delay:-0.93s}}
+.dv-draw.is-in .dw.dwLctaw2{animation-duration:3.87s;animation-delay:-0.48s}
+@media (min-width:601px) and (max-width:1439px){.dv-draw.is-in .dw.dwLctaw2{animation-duration:4.98s;animation-delay:-1.31s}}
+@media (max-width:600px){.dv-draw.is-in .dw.dwLctaw2{animation-duration:3.60s;animation-delay:-1.42s}}
+/* dv-amb：じゃっかん動く物（research/design/v4/motion/。見えている帯だけ動く） */
+.dv .dv-amb{animation-play-state:paused;animation-iteration-count:infinite}
+.dv.is-on .dv-amb{animation-play-state:running}
+.dv-draw.is-in .dv-amb{animation-delay:4.6s}
+.dv-amb-bird1{animation:dvAmbBird1 27s linear infinite}
+.dv-amb-bird2{animation:dvAmbBird2 31.5s linear infinite}
+.dv-amb-wave1{animation:dvAmbWave1 13.5s linear infinite}
+.dv-amb-wave2{animation:dvAmbWave2 15.75s linear infinite}
+.dv-amb-sway1,.dv-amb-sway2,.dv-amb-a-peach{transform-box:fill-box;transform-origin:50% 100%}
+.dv-amb-sway1{animation:dvAmbSway1 13.5s linear infinite}
+.dv-amb-sway2{animation:dvAmbSway2 16.875s linear infinite}
+.dv-amb-fork{animation:dvAmbFork 20.25s linear infinite}
+.dv-amb-a-peach{animation:dvAmbAPeach 15.75s linear infinite}
+.dv-amb-a-cloud1{animation:dvAmbACloud1 54s linear infinite}
+.dv-amb-a-cloud2{animation:dvAmbACloud2 63s linear infinite}
+.dv-amb-a-cloud3{animation:dvAmbACloud3 49.5s linear infinite}
+.dv-amb-a-train{animation:dvAmbATrain 36s linear infinite}
+.dv-amb-a-car8{animation:dvAmbACar8 40.5s linear infinite}
+@keyframes dvAmbBird1{0%{transform:none}12.5%{transform:translate(12.73px,-1.7px)}25%{transform:translate(18px,-2.4px)}37.5%{transform:translate(12.73px,-1.7px)}50%{transform:none}62.5%{transform:translate(-12.73px,1.7px)}75%{transform:translate(-18px,2.4px)}87.5%{transform:translate(-12.73px,1.7px)}100%{transform:none}}
+@keyframes dvAmbBird2{0%{transform:none}12.5%{transform:translate(-11.31px,1.41px)}25%{transform:translate(-16px,2px)}37.5%{transform:translate(-11.31px,1.41px)}50%{transform:none}62.5%{transform:translate(11.31px,-1.41px)}75%{transform:translate(16px,-2px)}87.5%{transform:translate(11.31px,-1.41px)}100%{transform:none}}
+@keyframes dvAmbBird1Sp{0%{transform:none}12.5%{transform:translate(15.56px,-2.12px)}25%{transform:translate(22px,-3px)}37.5%{transform:translate(15.56px,-2.12px)}50%{transform:none}62.5%{transform:translate(-15.56px,2.12px)}75%{transform:translate(-22px,3px)}87.5%{transform:translate(-15.56px,2.12px)}100%{transform:none}}
+@keyframes dvAmbWave1{0%{transform:none}12.5%{transform:translateX(4.24px)}25%{transform:translateX(6px)}37.5%{transform:translateX(4.24px)}50%{transform:none}62.5%{transform:translateX(-4.24px)}75%{transform:translateX(-6px)}87.5%{transform:translateX(-4.24px)}100%{transform:none}}
+@keyframes dvAmbWave2{0%{transform:none}12.5%{transform:translateX(-4.24px)}25%{transform:translateX(-6px)}37.5%{transform:translateX(-4.24px)}50%{transform:none}62.5%{transform:translateX(4.24px)}75%{transform:translateX(6px)}87.5%{transform:translateX(4.24px)}100%{transform:none}}
+@keyframes dvAmbSway1{0%{transform:none}12.5%{transform:rotate(2.83deg)}25%{transform:rotate(4deg)}37.5%{transform:rotate(2.83deg)}50%{transform:none}62.5%{transform:rotate(-2.83deg)}75%{transform:rotate(-4deg)}87.5%{transform:rotate(-2.83deg)}100%{transform:none}}
+@keyframes dvAmbSway2{0%{transform:none}12.5%{transform:rotate(-2.69deg)}25%{transform:rotate(-3.8deg)}37.5%{transform:rotate(-2.69deg)}50%{transform:none}62.5%{transform:rotate(2.69deg)}75%{transform:rotate(3.8deg)}87.5%{transform:rotate(2.69deg)}100%{transform:none}}
+@keyframes dvAmbSway1Sp{0%{transform:none}12.5%{transform:rotate(3.18deg)}25%{transform:rotate(4.5deg)}37.5%{transform:rotate(3.18deg)}50%{transform:none}62.5%{transform:rotate(-3.18deg)}75%{transform:rotate(-4.5deg)}87.5%{transform:rotate(-3.18deg)}100%{transform:none}}
+@keyframes dvAmbSway2Sp{0%{transform:none}12.5%{transform:rotate(-3.04deg)}25%{transform:rotate(-4.3deg)}37.5%{transform:rotate(-3.04deg)}50%{transform:none}62.5%{transform:rotate(3.04deg)}75%{transform:rotate(4.3deg)}87.5%{transform:rotate(3.04deg)}100%{transform:none}}
+@keyframes dvAmbFork{0%{transform:none}12.5%{transform:translateX(-6.12px)}25%{transform:translateX(-11.31px)}37.5%{transform:translateX(-14.78px)}50%{transform:translateX(-16px)}62.5%{transform:translateX(-14.78px)}75%{transform:translateX(-11.31px)}87.5%{transform:translateX(-6.12px)}100%{transform:none}}
+@keyframes dvAmbForkSp{0%{transform:none}12.5%{transform:translateX(-6.89px)}25%{transform:translateX(-12.73px)}37.5%{transform:translateX(-16.63px)}50%{transform:translateX(-18px)}62.5%{transform:translateX(-16.63px)}75%{transform:translateX(-12.73px)}87.5%{transform:translateX(-6.89px)}100%{transform:none}}
+@keyframes dvAmbAPeach{0%{transform:none}12.5%{transform:rotate(2.12deg)}25%{transform:rotate(3deg)}37.5%{transform:rotate(2.12deg)}50%{transform:none}62.5%{transform:rotate(-2.12deg)}75%{transform:rotate(-3deg)}87.5%{transform:rotate(-2.12deg)}100%{transform:none}}
+@keyframes dvAmbACloud1{0%{transform:none}12.5%{transform:translateX(16.97px)}25%{transform:translateX(24px)}37.5%{transform:translateX(16.97px)}50%{transform:none}62.5%{transform:translateX(-16.97px)}75%{transform:translateX(-24px)}87.5%{transform:translateX(-16.97px)}100%{transform:none}}
+@keyframes dvAmbACloud2{0%{transform:none}12.5%{transform:translateX(-16.97px)}25%{transform:translateX(-24px)}37.5%{transform:translateX(-16.97px)}50%{transform:none}62.5%{transform:translateX(16.97px)}75%{transform:translateX(24px)}87.5%{transform:translateX(16.97px)}100%{transform:none}}
+@keyframes dvAmbACloud1Sp{0%{transform:none}12.5%{transform:translateX(18.38px)}25%{transform:translateX(26px)}37.5%{transform:translateX(18.38px)}50%{transform:none}62.5%{transform:translateX(-18.38px)}75%{transform:translateX(-26px)}87.5%{transform:translateX(-18.38px)}100%{transform:none}}
+@keyframes dvAmbACloud3{0%{transform:none}12.5%{transform:translateX(9.9px)}25%{transform:translateX(14px)}37.5%{transform:translateX(9.9px)}50%{transform:none}62.5%{transform:translateX(-9.9px)}75%{transform:translateX(-14px)}87.5%{transform:translateX(-9.9px)}100%{transform:none}}
+@keyframes dvAmbATrain{0%{transform:none}15%{transform:none}21.25%{transform:translateX(2.5px)}27.5%{transform:translateX(8px)}33.75%{transform:translateX(13.5px)}40%{transform:translateX(16px)}60%{transform:translateX(16px)}66.25%{transform:translateX(13.5px)}72.5%{transform:translateX(8px)}78.75%{transform:translateX(2.5px)}85%{transform:none}100%{transform:none}}
+@keyframes dvAmbACar8{0%{transform:none}20%{transform:none}25.5%{transform:translateX(5px)}31%{transform:translateX(16px)}36.5%{transform:translateX(27px)}42%{transform:translateX(32px)}62%{transform:translateX(32px)}67.5%{transform:translateX(27px)}73%{transform:translateX(16px)}78.5%{transform:translateX(5px)}84%{transform:none}100%{transform:none}}
+.dv-amb-carL{animation:dvAmbCarL 33.75s linear infinite}
+.dv-amb-carR{animation:dvAmbCarR 31.5s linear infinite}
+.dv-amb-carR2{animation:dvAmbCarR2 36s linear infinite}
+@keyframes dvAmbCarL{0%{transform:none;opacity:1}46%{transform:translateX(-119.6px);opacity:1}50%{transform:translateX(-130px);opacity:0}50.1%{transform:translateX(130px);opacity:0}54%{transform:translateX(119.6px);opacity:1}100%{transform:none;opacity:1}}
+@keyframes dvAmbCarR{0%{transform:none;opacity:1}46%{transform:translateX(138px);opacity:1}50%{transform:translateX(150px);opacity:0}50.1%{transform:translateX(-150px);opacity:0}54%{transform:translateX(-138px);opacity:1}100%{transform:none;opacity:1}}
+@keyframes dvAmbCarR2{0%{transform:none;opacity:1}46%{transform:translateX(101.2px);opacity:1}50%{transform:translateX(110px);opacity:0}50.1%{transform:translateX(-110px);opacity:0}54%{transform:translateX(-101.2px);opacity:1}100%{transform:none;opacity:1}}
+.dv-amb-a-deck{animation:dvAmbADeck 31.5s linear infinite}
+@keyframes dvAmbADeck{0%{transform:none;opacity:1}80%{transform:translateX(200px);opacity:1}86%{transform:translateX(215px);opacity:0}
+  86.1%{transform:translateX(-36px);opacity:0}93%{transform:translateX(-18px);opacity:1}100%{transform:none;opacity:1}}
+.dv-amb-shut{animation:dvAmbShut 31.5s linear infinite}
+.dv-amb-shutin{animation:dvAmbShutIn 31.5s linear infinite}
+@keyframes dvAmbShut{0%{transform:none;animation-timing-function:cubic-bezier(.25,.6,.5,1)}35%{transform:translateY(-9px)}
+  65%{transform:translateY(-9px);animation-timing-function:ease-in-out}90%{transform:none}100%{transform:none}}
+@keyframes dvAmbShutIn{0%{opacity:0}3%{opacity:1}87%{opacity:1}90%{opacity:0}100%{opacity:0}}
+.dv-amb-winon{animation:dvAmbWinOn 27s linear infinite}
+.dv-amb-tw1{animation:dvAmbTw 20.25s ease-in-out infinite}
+.dv-amb-tw2{animation:dvAmbTw 24.75s ease-in-out infinite}
+@keyframes dvAmbWinOn{0%,30%{opacity:0}36%,70%{opacity:1}76%,100%{opacity:0}}
+@keyframes dvAmbTw{0%,100%{opacity:1}50%{opacity:.3}}
+.dv-day .dv-amb-lit{animation:none}
+@media (max-width:600px){
+  .dv-amb-bird1{animation-name:dvAmbBird1Sp}
+  .dv-amb-sway1{animation-name:dvAmbSway1Sp}
+  .dv-amb-sway2{animation-name:dvAmbSway2Sp}
+  .dv-amb-fork{animation-name:dvAmbForkSp}
+  .dv-amb-a-cloud1{animation-name:dvAmbACloud1Sp}
+}
+@media (max-width:600px){.dv .dv-pc .dv-amb{animation:none}}
+@media (prefers-reduced-motion:reduce){.dv .dv-amb{animation:none!important}}
+@media (max-width:1439px){.dv .dv-a-wide{display:none}}
+.dv-amb-a-r1far{animation:dvAmbAR1Far 479.999s linear infinite}
+@keyframes dvAmbAR1Far{0%{transform:none}100%{transform:translateX(-1280px)}}
+.dv-amb-a-r1mid{animation:dvAmbAR1Mid 119.999s linear infinite}
+@keyframes dvAmbAR1Mid{0%{transform:none}100%{transform:translateX(-960px)}}
+.dv-amb-a-r1near{animation:dvAmbAR1Near 60.001s linear infinite}
+@keyframes dvAmbAR1Near{0%{transform:none}100%{transform:translateX(-1600px)}}
+.dv-amb-a-r2far{animation:dvAmbAR2Far 479.999s linear infinite}
+@keyframes dvAmbAR2Far{0%{transform:none}100%{transform:translateX(-1280px)}}
+.dv-amb-a-r2pyl{animation:dvAmbAR2Pyl 119.999s linear infinite}
+@keyframes dvAmbAR2Pyl{0%{transform:none}100%{transform:translateX(-960px)}}
+.dv-amb-a-r2tree{animation:dvAmbAR2Tree 60.001s linear infinite}
+@keyframes dvAmbAR2Tree{0%{transform:none}100%{transform:translateX(-800px)}}
+.dv-amb-a-r2town{animation:dvAmbAR2Town 64.285s linear infinite}
+@keyframes dvAmbAR2Town{0%{transform:none}100%{transform:translateX(-1200px)}}
+.dv-amb-a-r2deck{animation:dvAmbAR2Deck 45s linear infinite}
+@keyframes dvAmbAR2Deck{0%{transform:none}100%{transform:translateX(-1200px)}}
+.dv-amb-a-r2pier{animation:dvAmbAR2Pier 45s linear infinite}
+@keyframes dvAmbAR2Pier{0%{transform:none}100%{transform:translateX(-1200px)}}
+.dv-amb-a-r2low{animation:dvAmbAR2Low 0.412s linear infinite}
+@keyframes dvAmbAR2Low{0%{transform:none}100%{transform:translateX(-11px)}}
+.dv-amb-a-r2carn{animation:dvAmbAR2CarN 144s linear infinite}
+@keyframes dvAmbAR2CarN{0%{transform:none}100%{transform:translateX(-1280px)}}
+.dv-amb-a-r2carf{animation:dvAmbAR2CarF 36s linear infinite}
+@keyframes dvAmbAR2CarF{0%{transform:none}100%{transform:translateX(-1600px)}}
+.dv-amb-a-r3far{animation:dvAmbAR3Far 479.999s linear infinite}
+@keyframes dvAmbAR3Far{0%{transform:none}100%{transform:translateX(-1280px)}}
+.dv-amb-a-r3rail{animation:dvAmbAR3Rail 54.72s linear infinite}
+@keyframes dvAmbAR3Rail{0%{transform:none}100%{transform:translateX(-729.6px)}}
+.dv-amb-a-r3yard{animation:dvAmbAR3Yard 56.25s linear infinite}
+@keyframes dvAmbAR3Yard{0%{transform:none}100%{transform:translateX(-1200px)}}
+.dv-amb-a-r3eye{animation:dvAmbAR3Eye 24.001s linear infinite}
+@keyframes dvAmbAR3Eye{0%{transform:none}100%{transform:translateX(-640px)}}
+.dv-amb-a-rroad{animation:dvAmbARRoad 1.199s linear infinite}
+@keyframes dvAmbARRoad{0%{transform:none}100%{transform:translateX(-32px)}}
+.dv-amb-a-tbob{animation:dvAmbATBob 2.475s ease-in-out infinite}
+@keyframes dvAmbATBob{0%{transform:none}50%{transform:translateY(-.5px)}100%{transform:none}}
+.dv-amb-a-rspin1,.dv-amb-a-rspin2,.dv-amb-a-rspin3{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-rspin1{animation:dvAmbARSpin 1.226s linear infinite}
+.dv-amb-a-rspin2{animation:dvAmbARSpin 1.179s linear infinite}
+.dv-amb-a-rspin3{animation:dvAmbARSpin 1.348s linear infinite}
+@keyframes dvAmbARSpin{0%{opacity:1;transform:none}100%{opacity:1;transform:rotate(360deg)}}
+.dv-draw.is-in .dv-amb-a-r1far{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r1mid{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r1near{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r2far{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r2pyl{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r2tree{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r2town{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r2deck{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r2pier{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r2low{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r2carn{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r2carf{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r3far{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r3rail{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r3yard{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-r3eye{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-rroad{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-tbob{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-rspin1{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-rspin2{animation-delay:3.6s}
+.dv-draw.is-in .dv-amb-a-rspin3{animation-delay:3.6s}
+.dv-a-cta .dv-amb-a-rspin8,.dv .dv-amb-a-rspin8{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-rspin8{animation:dvAmbARSpin 1.226s linear infinite}
+.dv-draw.is-in .dv-amb-a-rspin8{animation-delay:3.6s}
+.dv-day .dv-a-night{display:none}
+.dv-day .dv-a-kb path{fill:#0B4C84;stroke:#0B4C84}
+@media (max-width:1439px){.dv .dv-a-wide .dv-amb{animation:none}}
+.dv-amb-a-r8far{animation:dvAmbAR8Far 479.999s linear infinite}
+@keyframes dvAmbAR8Far{0%{transform:none}100%{transform:translateX(-1280px)}}
+.dv-draw.is-in .dv-amb-a-r8far{animation-delay:3.6s}
+.dv-amb-a-r8city{animation:dvAmbAR8City 160s linear infinite}
+@keyframes dvAmbAR8City{0%{transform:none}100%{transform:translateX(-1280px)}}
+.dv-draw.is-in .dv-amb-a-r8city{animation-delay:3.6s}
+.dv-amb-a-r8near{animation:dvAmbAR8Near 60.001s linear infinite}
+@keyframes dvAmbAR8Near{0%{transform:none}100%{transform:translateX(-1600px)}}
+.dv-draw.is-in .dv-amb-a-r8near{animation-delay:3.6s}
+@keyframes dvAmbAPfm{0%{transform:translate(0,0) scale(.3)}22%{transform:translate(-1px,-1.8px) scale(1.15)}100%{transform:translate(-5px,-9px) scale(0)}}
+.dv-amb-a-pfm0{animation:dvAmbAPfm 5.4s ease-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-pfm0{animation-delay:3.6s}
+.dv-amb-a-pfm0{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfm1{animation:dvAmbAPfm 5.4s ease-out 1.8s infinite}
+.dv-draw.is-in .dv-amb-a-pfm1{animation-delay:4.4s}
+.dv-amb-a-pfm1{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfm2{animation:dvAmbAPfm 5.4s ease-out 3.6s infinite}
+.dv-draw.is-in .dv-amb-a-pfm2{animation-delay:5.2s}
+.dv-amb-a-pfm2{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes dvAmbATw{0%{opacity:0}8%{opacity:1}55%{opacity:1}63%{opacity:0}100%{opacity:0}}
+.dv-amb-a-twm0{animation:dvAmbATw 13.5s step-end 0s infinite}
+.dv-draw.is-in .dv-amb-a-twm0{animation-delay:3.6s}
+.dv-amb-a-twm1{animation:dvAmbATw 16.425s step-end 2.025s infinite}
+.dv-draw.is-in .dv-amb-a-twm1{animation-delay:4.5s}
+.dv-amb-a-r1train{animation:dvAmbAR1Train 55.863s linear infinite}
+@keyframes dvAmbAR1Train{0%{transform:none}100%{transform:translateX(-1440px)}}
+.dv-draw.is-in .dv-amb-a-r1train{animation-delay:3.6s}
+@keyframes dvAmbAPfh0{0%{transform:translate(0,0) scale(.3)}22%{transform:translate(-1.4px,-2.2px) scale(1.15)}100%{transform:translate(-7px,-11px) scale(0)}}
+.dv-amb-a-pfh00{animation:dvAmbAPfh0 4.95s ease-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-pfh00{animation-delay:3.6s}
+.dv-amb-a-pfh00{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfh01{animation:dvAmbAPfh0 4.95s ease-out 1.575s infinite}
+.dv-draw.is-in .dv-amb-a-pfh01{animation-delay:4.3s}
+.dv-amb-a-pfh01{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfh02{animation:dvAmbAPfh0 4.95s ease-out 3.375s infinite}
+.dv-draw.is-in .dv-amb-a-pfh02{animation-delay:5.1s}
+.dv-amb-a-pfh02{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-twh00{animation:dvAmbATw 11.25s step-end 0s infinite}
+.dv-draw.is-in .dv-amb-a-twh00{animation-delay:3.6s}
+.dv-amb-a-twh01{animation:dvAmbATw 14.175s step-end 2.025s infinite}
+.dv-draw.is-in .dv-amb-a-twh01{animation-delay:4.5s}
+@keyframes dvAmbAPfh1{0%{transform:translate(0,0) scale(.3)}22%{transform:translate(-1.4px,-2.2px) scale(1.15)}100%{transform:translate(-7px,-11px) scale(0)}}
+.dv-amb-a-pfh10{animation:dvAmbAPfh1 4.95s ease-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-pfh10{animation-delay:3.6s}
+.dv-amb-a-pfh10{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfh11{animation:dvAmbAPfh1 4.95s ease-out 1.575s infinite}
+.dv-draw.is-in .dv-amb-a-pfh11{animation-delay:4.3s}
+.dv-amb-a-pfh11{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfh12{animation:dvAmbAPfh1 4.95s ease-out 3.375s infinite}
+.dv-draw.is-in .dv-amb-a-pfh12{animation-delay:5.1s}
+.dv-amb-a-pfh12{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-twh10{animation:dvAmbATw 15.075s step-end 0s infinite}
+.dv-draw.is-in .dv-amb-a-twh10{animation-delay:3.6s}
+.dv-amb-a-twh11{animation:dvAmbATw 18s step-end 2.025s infinite}
+.dv-draw.is-in .dv-amb-a-twh11{animation-delay:4.5s}
+.dv-amb-a-r1onc{animation:dvAmbAR1Onc 49.091s linear infinite}
+@keyframes dvAmbAR1Onc{0%{transform:none}100%{transform:translateX(-2400px)}}
+.dv-draw.is-in .dv-amb-a-r1onc{animation-delay:3.6s}
+.dv-amb-a-tbob2{animation:dvAmbATBob2 2.475s ease-in-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-tbob2{animation-delay:3.6s}
+@keyframes dvAmbATBob2{0%{transform:none}50%{transform:translateY(-.7px)}100%{transform:none}}
+.dv-amb-a-tbobc{animation:dvAmbATBobC 1.935s ease-in-out 0.45s infinite}
+.dv-draw.is-in .dv-amb-a-tbobc{animation-delay:3.8s}
+@keyframes dvAmbATBobC{0%{transform:none}40%{transform:translateY(-.9px)}100%{transform:none}}
+@keyframes dvAmbAPfx1{0%{transform:translate(0,0) scale(.3)}22%{transform:translate(-4.4px,-1px) scale(1.15)}100%{transform:translate(-22px,-5px) scale(0)}}
+.dv-amb-a-pfx10{animation:dvAmbAPfx1 2.7s ease-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-pfx10{animation-delay:3.6s}
+.dv-amb-a-pfx10{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfx11{animation:dvAmbAPfx1 2.7s ease-out 0.9s infinite}
+.dv-draw.is-in .dv-amb-a-pfx11{animation-delay:4.0s}
+.dv-amb-a-pfx11{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfx12{animation:dvAmbAPfx1 2.7s ease-out 1.8s infinite}
+.dv-draw.is-in .dv-amb-a-pfx12{animation-delay:4.4s}
+.dv-amb-a-pfx12{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes dvAmbABc1{0%{transform:none}3.8%{transform:none}4.1%{transform:translateY(-1.5px)}4.6%{transform:translateY(0.4px)}5.1%{transform:none}10.8%{transform:none}11.1%{transform:translateY(-1.5px)}11.6%{transform:translateY(0.4px)}12.1%{transform:none}100%{transform:none}}
+@keyframes dvAmbABb1{0%{transform:none}4.1%{transform:none}4.4%{transform:translateY(-1.2px)}4.8%{transform:translateY(0.4px)}5.3%{transform:none}8.8%{transform:none}9.1%{transform:translateY(-1.2px)}9.5%{transform:translateY(0.4px)}10%{transform:none}11.1%{transform:none}11.4%{transform:translateY(-1.2px)}11.8%{transform:translateY(0.4px)}12.3%{transform:none}15.8%{transform:none}16.1%{transform:translateY(-1.2px)}16.5%{transform:translateY(0.4px)}17%{transform:none}100%{transform:none}}
+.dv-amb-a-bc1{animation:dvAmbABc1 60.001s linear 0s infinite}
+.dv-draw.is-in .dv-amb-a-bc1{animation-delay:3.6s}
+.dv-amb-a-bb1{animation:dvAmbABb1 60.001s linear 0s infinite}
+.dv-draw.is-in .dv-amb-a-bb1{animation-delay:3.6s}
+@keyframes dvAmbAFl{0%{transform:none}50%{transform:scaleY(-.55)}100%{transform:none}}
+.dv-amb-a-fl20{animation:dvAmbAFl 1.035s ease-in-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-fl20{animation-delay:3.6s}
+.dv-amb-a-fl20{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-fl21{animation:dvAmbAFl 1.147s ease-in-out 0.225s infinite}
+.dv-draw.is-in .dv-amb-a-fl21{animation-delay:3.7s}
+.dv-amb-a-fl21{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-fl22{animation:dvAmbAFl 1.26s ease-in-out 0.675s infinite}
+.dv-draw.is-in .dv-amb-a-fl22{animation-delay:3.9s}
+.dv-amb-a-fl22{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-r2bird{animation:dvAmbAR2Bird 184.09s linear infinite}
+@keyframes dvAmbAR2Bird{0%{transform:none}100%{transform:translateX(-1800px)}}
+.dv-draw.is-in .dv-amb-a-r2bird{animation-delay:3.6s}
+@keyframes dvAmbABlink{0%{opacity:1}12%{opacity:1}20%{opacity:.15}100%{opacity:.15}}
+.dv-amb-a-bl20{animation:dvAmbABlink 3.6s step-end 0s infinite}
+.dv-draw.is-in .dv-amb-a-bl20{animation-delay:3.6s}
+.dv-amb-a-bl21{animation:dvAmbABlink 3.6s step-end 1.35s infinite}
+.dv-draw.is-in .dv-amb-a-bl21{animation-delay:4.2s}
+.dv-amb-a-r2side{animation:dvAmbAR2Side 60.001s linear infinite}
+@keyframes dvAmbAR2Side{0%{transform:none}100%{transform:translateX(-1600px)}}
+.dv-draw.is-in .dv-amb-a-r2side{animation-delay:3.6s}
+@keyframes dvAmbAPfx2{0%{transform:translate(0,0) scale(.3)}22%{transform:translate(-4.4px,-1px) scale(1.15)}100%{transform:translate(-22px,-5px) scale(0)}}
+.dv-amb-a-pfx20{animation:dvAmbAPfx2 2.7s ease-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-pfx20{animation-delay:3.6s}
+.dv-amb-a-pfx20{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfx21{animation:dvAmbAPfx2 2.7s ease-out 0.9s infinite}
+.dv-draw.is-in .dv-amb-a-pfx21{animation-delay:4.0s}
+.dv-amb-a-pfx21{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfx22{animation:dvAmbAPfx2 2.7s ease-out 1.8s infinite}
+.dv-draw.is-in .dv-amb-a-pfx22{animation-delay:4.4s}
+.dv-amb-a-pfx22{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes dvAmbABc2{0%{transform:none}58%{transform:none}62.8%{transform:translateY(-1.5px)}70%{transform:translateY(0.4px)}78.4%{transform:none}100%{transform:none}}
+@keyframes dvAmbABb2{0%{transform:none}24%{transform:none}28.8%{transform:translateY(-1.2px)}36%{transform:translateY(0.4px)}44.4%{transform:none}62.2%{transform:none}67%{transform:translateY(-1.2px)}74.2%{transform:translateY(0.4px)}82.6%{transform:none}100%{transform:none}}
+.dv-amb-a-bc2{animation:dvAmbABc2 3.751s linear 0s infinite}
+.dv-draw.is-in .dv-amb-a-bc2{animation-delay:3.6s}
+.dv-amb-a-bb2{animation:dvAmbABb2 3.751s linear 0s infinite}
+.dv-draw.is-in .dv-amb-a-bb2{animation-delay:3.6s}
+@keyframes dvAmbALift{0%{transform:none}18%{transform:none}40%{transform:translateY(-9px)}70%{transform:translateY(-9px)}92%{transform:none}100%{transform:none}}
+.dv-amb-a-lift{animation:dvAmbALift 13.5s ease-in-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-lift{animation-delay:3.6s}
+@keyframes dvAmbAPff{0%{transform:translate(0,0) scale(.3)}22%{transform:translate(1.6px,-1.6px) scale(1.15)}100%{transform:translate(8px,-8px) scale(0)}}
+.dv-amb-a-pff0{animation:dvAmbAPff 4.05s ease-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-pff0{animation-delay:3.6s}
+.dv-amb-a-pff0{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pff1{animation:dvAmbAPff 4.05s ease-out 1.35s infinite}
+.dv-draw.is-in .dv-amb-a-pff1{animation-delay:4.2s}
+.dv-amb-a-pff1{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pff2{animation:dvAmbAPff 4.05s ease-out 2.7s infinite}
+.dv-draw.is-in .dv-amb-a-pff2{animation-delay:4.8s}
+.dv-amb-a-pff2{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes dvAmbAFlag{0%{transform:none}50%{transform:skewY(-7deg) scaleX(.84)}100%{transform:none}}
+.dv-amb-a-flag{animation:dvAmbAFlag 2.025s ease-in-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-flag{animation-delay:3.6s}
+.dv-amb-a-flag{transform-box:fill-box;transform-origin:0 50%}
+@keyframes dvAmbABeacon{0%{opacity:1}50%{opacity:.2}100%{opacity:.2}}
+.dv-amb-a-bcn3{animation:dvAmbABeacon 1.8s step-end 0s infinite}
+.dv-draw.is-in .dv-amb-a-bcn3{animation-delay:3.6s}
+.dv-amb-a-r3ytruck{animation:dvAmbAR3YTruck 38.572s linear infinite}
+@keyframes dvAmbAR3YTruck{0%{transform:none}100%{transform:translateX(-1200px)}}
+.dv-draw.is-in .dv-amb-a-r3ytruck{animation-delay:3.6s}
+.dv-amb-a-r3onc{animation:dvAmbAR3Onc 49.091s linear infinite}
+@keyframes dvAmbAR3Onc{0%{transform:none}100%{transform:translateX(-2400px)}}
+.dv-draw.is-in .dv-amb-a-r3onc{animation-delay:3.6s}
+@keyframes dvAmbAPfx3{0%{transform:translate(0,0) scale(.3)}22%{transform:translate(-4.4px,-1px) scale(1.15)}100%{transform:translate(-22px,-5px) scale(0)}}
+.dv-amb-a-pfx30{animation:dvAmbAPfx3 2.7s ease-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-pfx30{animation-delay:3.6s}
+.dv-amb-a-pfx30{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfx31{animation:dvAmbAPfx3 2.7s ease-out 0.9s infinite}
+.dv-draw.is-in .dv-amb-a-pfx31{animation-delay:4.0s}
+.dv-amb-a-pfx31{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfx32{animation:dvAmbAPfx3 2.7s ease-out 1.8s infinite}
+.dv-draw.is-in .dv-amb-a-pfx32{animation-delay:4.4s}
+.dv-amb-a-pfx32{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes dvAmbABc3{0%{transform:none}82.3%{transform:none}83.8%{transform:translateY(-1.5px)}86.1%{transform:translateY(0.4px)}88.7%{transform:none}89.6%{transform:none}91.1%{transform:translateY(-1.5px)}93.3%{transform:translateY(0.4px)}95.9%{transform:none}100%{transform:none}}
+@keyframes dvAmbABb3{0%{transform:none}9.5%{transform:none}11%{transform:translateY(-1.2px)}13.2%{transform:translateY(0.4px)}15.9%{transform:none}83.7%{transform:none}85.2%{transform:translateY(-1.2px)}87.4%{transform:translateY(0.4px)}90%{transform:none}90.9%{transform:none}92.4%{transform:translateY(-1.2px)}94.6%{transform:translateY(0.4px)}97.2%{transform:none}100%{transform:none}}
+.dv-amb-a-bc3{animation:dvAmbABc3 11.999s linear 0s infinite}
+.dv-draw.is-in .dv-amb-a-bc3{animation-delay:3.6s}
+.dv-amb-a-bb3{animation:dvAmbABb3 11.999s linear 0s infinite}
+.dv-draw.is-in .dv-amb-a-bb3{animation-delay:3.6s}
+@keyframes dvAmbAStar{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
+.dv-amb-a-st0{animation:dvAmbAStar 5.4s steps(4) 0s infinite}
+.dv-draw.is-in .dv-amb-a-st0{animation-delay:3.6s}
+.dv-amb-a-st1{animation:dvAmbAStar 6.975s steps(4) 1.125s infinite}
+.dv-draw.is-in .dv-amb-a-st1{animation-delay:4.1s}
+.dv-amb-a-st2{animation:dvAmbAStar 8.55s steps(4) 2.25s infinite}
+.dv-draw.is-in .dv-amb-a-st2{animation-delay:4.6s}
+.dv-amb-a-st3{animation:dvAmbAStar 10.125s steps(4) 3.375s infinite}
+.dv-draw.is-in .dv-amb-a-st3{animation-delay:5.1s}
+.dv-amb-a-tw80{animation:dvAmbATw 9.45s step-end 0s infinite}
+.dv-draw.is-in .dv-amb-a-tw80{animation-delay:3.6s}
+.dv-amb-a-tw81{animation:dvAmbATw 12.375s step-end 2.025s infinite}
+.dv-draw.is-in .dv-amb-a-tw81{animation-delay:4.5s}
+.dv-amb-a-tw82{animation:dvAmbATw 15.3s step-end 4.05s infinite}
+.dv-draw.is-in .dv-amb-a-tw82{animation-delay:5.4s}
+.dv-amb-a-tw83{animation:dvAmbATw 18.225s step-end 6.075s infinite}
+.dv-draw.is-in .dv-amb-a-tw83{animation-delay:6.3s}
+.dv-amb-a-tw84{animation:dvAmbATw 21.15s step-end 8.1s infinite}
+.dv-draw.is-in .dv-amb-a-tw84{animation-delay:7.2s}
+.dv-amb-a-tw85{animation:dvAmbATw 24.075s step-end 10.125s infinite}
+.dv-draw.is-in .dv-amb-a-tw85{animation-delay:8.1s}
+.dv-amb-a-two80{animation:dvAmbATw 12.375s step-end 0s infinite}
+.dv-draw.is-in .dv-amb-a-two80{animation-delay:3.6s}
+.dv-amb-a-two81{animation:dvAmbATw 15.3s step-end 2.025s infinite}
+.dv-draw.is-in .dv-amb-a-two81{animation-delay:4.5s}
+@keyframes dvAmbASigG{0%{opacity:1}45%{opacity:0}100%{opacity:0}}
+.dv-amb-a-sig8g{animation:dvAmbASigG 20.25s step-end 0s infinite}
+.dv-draw.is-in .dv-amb-a-sig8g{animation-delay:3.6s}
+@keyframes dvAmbASigY{0%{opacity:0}45%{opacity:1}55%{opacity:0}100%{opacity:0}}
+.dv-amb-a-sig8y{animation:dvAmbASigY 20.25s step-end 0s infinite}
+.dv-draw.is-in .dv-amb-a-sig8y{animation-delay:3.6s}
+@keyframes dvAmbASigR{0%{opacity:0}55%{opacity:1}100%{opacity:1}}
+.dv-amb-a-sig8r{animation:dvAmbASigR 20.25s step-end 0s infinite}
+.dv-draw.is-in .dv-amb-a-sig8r{animation-delay:3.6s}
+.dv-amb-a-r8onc{animation:dvAmbAR8Onc 49.091s linear infinite}
+@keyframes dvAmbAR8Onc{0%{transform:none}100%{transform:translateX(-2400px)}}
+.dv-draw.is-in .dv-amb-a-r8onc{animation-delay:3.6s}
+@keyframes dvAmbAPfx8{0%{transform:translate(0,0) scale(.3)}22%{transform:translate(-4.4px,-1px) scale(1.15)}100%{transform:translate(-22px,-5px) scale(0)}}
+.dv-amb-a-pfx80{animation:dvAmbAPfx8 2.7s ease-out 0s infinite}
+.dv-draw.is-in .dv-amb-a-pfx80{animation-delay:3.6s}
+.dv-amb-a-pfx80{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfx81{animation:dvAmbAPfx8 2.7s ease-out 0.9s infinite}
+.dv-draw.is-in .dv-amb-a-pfx81{animation-delay:4.0s}
+.dv-amb-a-pfx81{transform-box:fill-box;transform-origin:50% 50%}
+.dv-amb-a-pfx82{animation:dvAmbAPfx8 2.7s ease-out 1.8s infinite}
+.dv-draw.is-in .dv-amb-a-pfx82{animation-delay:4.4s}
+.dv-amb-a-pfx82{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes dvAmbABeam{0%{opacity:.16}50%{opacity:.22}100%{opacity:.16}}
+.dv-amb-a-beam{animation:dvAmbABeam 5.85s steps(4) 0s infinite}
+.dv-draw.is-in .dv-amb-a-beam{animation-delay:3.6s}
+@keyframes dvAmbABc8{0%{transform:none}27.2%{transform:none}28.4%{transform:translateY(-1.5px)}30.2%{transform:translateY(0.4px)}32.4%{transform:none}32.5%{transform:none}33.7%{transform:translateY(-1.5px)}35.5%{transform:translateY(0.4px)}37.6%{transform:none}100%{transform:none}}
+@keyframes dvAmbABb8{0%{transform:none}28.3%{transform:none}29.5%{transform:translateY(-1.2px)}31.3%{transform:translateY(0.4px)}33.4%{transform:none}33.5%{transform:none}34.8%{transform:translateY(-1.2px)}36.5%{transform:translateY(0.4px)}38.6%{transform:none}47%{transform:none}48.2%{transform:translateY(-1.2px)}50%{transform:translateY(0.4px)}52.1%{transform:none}100%{transform:none}}
+.dv-amb-a-bc8{animation:dvAmbABc8 15.001s linear 0s infinite}
+.dv-draw.is-in .dv-amb-a-bc8{animation-delay:3.6s}
+.dv-amb-a-bb8{animation:dvAmbABb8 15.001s linear 0s infinite}
+.dv-draw.is-in .dv-amb-a-bb8{animation-delay:3.6s}
+.dv-amb-a-r2carm{animation:dvAmbAR2CarM 218.25s linear infinite}
+.dv-draw.is-in .dv-amb.dv-amb-a-r2carm{animation-delay:-98s}
+@keyframes dvAmbAR2CarM{0%{transform:translateX(1300px)}100%{transform:translateX(-1500px)}}
+.dv-draw.is-in .dv-amb{animation-delay:4.3s}@media (min-width:601px) and (max-width:1439px){.dv-draw.is-in .dv-amb{animation-delay:4.0s}}@media (max-width:600px){.dv-draw.is-in .dv-amb{animation-delay:3.4s}}
+@media (max-width:1439px){.dv .dv-a-wide .dv-amb{animation:none}}
+.dv .dv-amb-a-st0,.dv .dv-amb-a-st1,.dv .dv-amb-a-st2,.dv .dv-amb-a-st3,.dv .dv-amb-a-st4,.dv .dv-amb-a-st5,.dv .dv-amb-a-st6,.dv .dv-amb-a-st7,.dv .dv-amb-a-st8,.dv .dv-amb-a-st9{animation-timing-function:steps(4)}
+html[data-amb-on~="hero"] .dv[data-amb="hero"] .dv-amb{animation-play-state:running}html[data-amb-on~="area"] .dv[data-amb="area"] .dv-amb{animation-play-state:running}html[data-amb-on~="biz"] .dv[data-amb="biz"] .dv-amb{animation-play-state:running}html[data-amb-on~="fare"] .dv[data-amb="fare"] .dv-amb{animation-play-state:running}html[data-amb-on~="blog"] .dv[data-amb="blog"] .dv-amb{animation-play-state:running}html[data-amb-on~="num"] .dv[data-amb="num"] .dv-amb{animation-play-state:running}html[data-amb-on~="rec"] .dv[data-amb="rec"] .dv-amb{animation-play-state:running}html[data-amb-on~="cta"] .dv[data-amb="cta"] .dv-amb{animation-play-state:running}
+/* sp-bar-1128 */
+.spb{grid-template-columns:repeat(3,minmax(0,1fr))}
+.spb a + a{border-left:1px solid #E3EAF0}
+.spb button{background:#0B4C84;color:#FFFFFF}
+.spb button:active{background:#062F54}
+.spb button:focus-visible{outline-color:#FFFFFF}
+.spb button[aria-expanded="true"]{background:#062F54;color:#FFFFFF;box-shadow:inset 0 3px 0 #FFFFFF}
+.spb button[aria-expanded="true"]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E")}
+@supports (animation-timeline: scroll()){
+@media (prefers-reduced-motion:no-preference) and (max-width:599px){
+.spb{animation:spbIn linear both;animation-timeline:scroll(root);animation-range:90px 150px}
+@keyframes spbIn{from{transform:translateY(calc(100% + 2px));visibility:hidden}1%{visibility:visible}to{transform:none;visibility:visible}}
+body:has(.spm.open) .spb{animation:none}
+}
+}
+/* menu-play-1128 */
+/* menu-c1（デザイナーC 11-28）：スマホの開閉メニュー。項目の頭に線画のアイコン（24px、主線 1.6px・紺 #0B4C84、面は薄い青 #E3ECF3）。
+   アイコンは動かさない（パネルが右から出る今の動きに乗るだけ）。項目名・行の高さ（48px）・右の印はそのまま。
+   354px 以下（パネル 312px 未満）では「輸送の安全に関する取り組み」が「取り｜組み」で2行に割れるので、アイコンを出さない（今の姿に戻る） */
+@media (max-width:959px){
+.spm li a{justify-content:flex-start}
+.spm li a::after,.spm li a.spm-out .ext{margin-left:auto}
+.spm-i{flex:none;width:24px;height:24px;fill:none;stroke:#0B4C84;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.spm-i .t{fill:#E3ECF3;stroke:none}
+.spm-i .f{fill:#0B4C84;stroke:none}
+}
+@media (max-width:354px){.spm-i{display:none}}
+@media print{.spm-i{display:none}}
+/* /menu-c1 */
+/* menu-c2（デザイナーC 11-28）：menu-c1 に足す。メニューの頭の「メニュー」と × のあいだに、小さな場面（遠い山並み・桃の木・道と増トン車）。
+   開くと道の線が左から引かれ、増トン車が左からすっと入って止まる（1.2秒で終わる。くり返さない）。動きを減らす設定では止まった姿だけ。
+   動きは transform と opacity だけ（コンポジターで動き、メインスレッドで絵を描き直さない）。
+   幅は「メニュー」の字と × の 56px をよけた残り（最大 168px）。355px 未満の画面では奥の景色を出さず、車と道だけ */
+@media (max-width:959px){
+.spm-h{position:relative}
+.spm-sc{position:absolute;right:58px;bottom:-1px;width:min(168px,calc(100% - 150px));height:40px;overflow:hidden;pointer-events:none}
+.spm-sc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(159,182,203,0),#9FB6CB 30px,#9FB6CB calc(100% - 16px),rgba(159,182,203,0));transform-origin:0 0}
+.spm-bk{position:absolute;right:0;bottom:0;width:168px;height:40px}
+.spm-tk{position:absolute;right:42px;bottom:0;width:62px;height:26px}
+}
+@media (max-width:354px){.spm-bk{display:none}}
+@media (max-width:959px) and (prefers-reduced-motion:no-preference){
+.spm.open .spm-sc::after{animation:spmRd .55s cubic-bezier(.3,.55,.35,1) .12s both}
+.spm.open .spm-bk{animation:spmFo .5s ease-out .2s both}
+.spm.open .spm-tk{animation:spmTk .95s cubic-bezier(.16,.84,.3,1) .26s both}
+}
+@keyframes spmRd{from{transform:scaleX(0)}}
+@keyframes spmFo{from{opacity:0}}
+@keyframes spmTk{from{transform:translateX(-40px);opacity:0}45%{opacity:1}to{transform:none;opacity:1}}
+@media print{.spm-sc{display:none}}
+/* /menu-c2 */
+/* menu-E1（デザイナーE・控えめ案）：まとまりの小見出しと、主役の3つの一言 */
+@media (max-width:959px){
+.spm-gh{display:flex;align-items:center;gap:10px;margin:0;padding:12px 20px 4px;font-size:14px;font-weight:700;line-height:1.5;letter-spacing:.06em;color:#0B4C84}
+.spm-gh::after{content:"";flex:1;height:1px;background:#D8E1E8}
+.spm-l{display:flex;flex-direction:column;gap:1px;min-width:0;padding:8px 0}
+.spm-d{font-size:14px;font-weight:400;line-height:1.45;color:#4F6475}
+.spm li a[aria-current] .spm-d{color:#0B4C84}
+}
+/* /menu-play-1128 */
+/* pcmenu-b-1128 */
+/* PC のヘッダーのメニュー：案イ「下にずいっと」（B 担当 2026-11-28。research/design/menu/pc/B/apply/）。960px 未満は今のスマホのメニューのまま */
+.pm-g,.pm-sheet,.pm-dim{display:none}
+@media (min-width:960px){
+.pm-vi{--pm-pl:24px;--pm-w:calc(100% - 2 * var(--pm-pl) - 80px)}
+@media (min-width:1200px){.pm-vi{--pm-pl:max(40px,calc((100% - 1200px) / 2 + 40px))}}
+.pm-g{display:flex;align-items:center}
+.pm-b{position:relative;display:flex;align-items:center;gap:5px;min-height:48px;padding:0;border:0;background:none;color:inherit;font:inherit;
+  font-feature-settings:"palt";letter-spacing:.02em;white-space:nowrap;cursor:pointer;box-shadow:inset 0 -3px 0 transparent}
+.pm-c{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease-out}
+.pm-g.open .pm-c{transform:rotate(180deg)}
+/* 下線：下層は .nv2 と同じ（box-shadow）、トップは .nv と同じ（下から伸びる線） */
+.hn2 .pm-b.pm-cur,.hn2 .pm-g.open .pm-b{box-shadow:inset 0 -3px 0 #0B4C84}
+@media (hover:hover){.hn2 .pm-b:hover{box-shadow:inset 0 -3px 0 #0B4C84}}
+.hn .pm-b::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.hn .pm-g.open .pm-b::after,.hn .pm-b:focus-visible::after{transform:scaleX(1)}
+@media (hover:hover){.hn .pm-b:hover::after{transform:scaleX(1)}}
+.pm-b:focus-visible,.pm-p a:focus-visible{outline:3px solid #2E8B4E;outline-offset:2px}
+/* 白い面（ヘッダーの下から下りる）と、ページの残りを少し暗くする幕 */
+.pm-sheet{display:block;position:absolute;left:0;right:0;top:100%;height:var(--pm-sh,280px);overflow:hidden;pointer-events:none;visibility:hidden;transition:visibility 0s .3s}
+.pm-sheet::before{content:"";position:absolute;inset:0;background:#FFFFFF;border-top:1px solid #D8E1E8;border-bottom:1px solid #D8E1E8;
+  box-shadow:inset 0 10px 14px -12px rgba(3,31,57,.18);transform:translateY(-100%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+/* 総点検（11/29、PC-03・PC-05）：閉じているあいだは幕の高さを 0 にする（100vh のまま残すと、短いページでフッターの下に空白ができてスクロールできた）。
+   開いているあいだは幕で押したものを受け、閉じるだけにする（下のリンクまで押されていた） */
+.pm-dim{display:block;position:absolute;left:0;right:0;top:calc(100% + var(--pm-sh,280px));height:0;background:rgba(3,31,57,.18);opacity:0;visibility:hidden;
+  pointer-events:none;transition:opacity .25s,visibility 0s .25s,height 0s .25s}
+/* 列：貨物輸送は幅の 52% で2列、ほかの2つは 24% ずつ */
+.pm-p{position:absolute;z-index:2;top:calc(100% + 24px);visibility:hidden;opacity:0;color:#031F39;text-align:left;transform:translateY(-10px);
+  transition:opacity .15s,transform .25s ease-out,visibility 0s .25s}
+.pm-g[data-g="1"] .pm-p{left:var(--pm-pl);width:calc(var(--pm-w) * .52)}
+.pm-g[data-g="2"] .pm-p{left:calc(var(--pm-pl) + var(--pm-w) * .52 + 40px);width:calc(var(--pm-w) * .24)}
+.pm-g[data-g="3"] .pm-p{left:calc(var(--pm-pl) + var(--pm-w) * .76 + 80px);width:calc(var(--pm-w) * .24)}
+.pm-p ul{margin:0;padding:0;list-style:none}
+.pm-g[data-g="1"] .pm-p ul{display:grid;grid-template-rows:repeat(3,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:16px}
+.pm-p a{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;color:#031F39;font-size:16px;font-weight:700;line-height:1.45;text-decoration:none;
+  font-feature-settings:"palt";letter-spacing:.02em}
+.pm-p a .pm-l{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pm-p a .pm-d{font-size:13.5px;font-weight:400;color:#4F6475}
+.pm-p a[aria-current]{color:#0B4C84;box-shadow:inset 3px 0 0 #0B4C84;background:#F4F7F9}
+@media (hover:hover){.pm-p a:hover{background:#EAF1F8;color:#031F39}}
+.pm-i{flex:none;width:24px;height:24px;fill:none;stroke:#0B4C84;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pm-i .t{fill:#E3ECF3;stroke:none}
+.pm-i .f{fill:#0B4C84;stroke:none}
+.pm-gh{display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:0 12px;font-size:14px;font-weight:700;letter-spacing:.06em;color:#0B4C84;line-height:1.5}
+.pm-gh::after{content:"";flex:1;height:1px;background:#D8E1E8}
+.pm-g.open .pm-gh{color:#031F39}
+.pm-g.open .pm-gh::after{height:2px;background:#0B4C84}
+/* 開いているとき（.open は JS が付ける。JS がないときは :has() で代わりに開く） */
+.pm-vi.open .pm-sheet,html:not(.pm-js) .pm-vi:has(.pm-g:hover,.pm-g:focus-within,.pm-sheet:hover) .pm-sheet{visibility:visible;pointer-events:auto;transition:none}
+.pm-vi.open .pm-sheet::before,html:not(.pm-js) .pm-vi:has(.pm-g:hover,.pm-g:focus-within,.pm-sheet:hover) .pm-sheet::before{transform:none}
+.pm-vi.open .pm-dim,html:not(.pm-js) .pm-vi:has(.pm-g:hover,.pm-g:focus-within,.pm-sheet:hover) .pm-dim{visibility:visible;opacity:1;transition:opacity .25s;height:100vh;pointer-events:auto}
+.pm-vi.open .pm-p,html:not(.pm-js) .pm-vi:has(.pm-g:hover,.pm-g:focus-within,.pm-sheet:hover) .pm-p{visibility:visible;opacity:1;transform:none;
+  transition:opacity .2s ease-out .06s,transform .3s cubic-bezier(.2,.7,.2,1) .06s}
+/* 開いているあいだは、トップの透明なヘッダーも白い地に紺の字（.hd:hover と同じ色） */
+header.pm-on,html:not(.pm-js) header:has(.pm-vi .pm-g:hover,.pm-vi .pm-g:focus-within,.pm-sheet:hover){color:#031F39!important;background:#FFFFFF!important;
+  border-bottom-color:#D8E1E8!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+header.pm-on .lg{fill:#2E8B4E}
+header.pm-on .hb{background:#0B4C84;border-color:#0B4C84;color:#FFFFFF}
+}
+@media (prefers-reduced-motion:reduce){
+.pm-c,.pm-p,.pm-sheet,.pm-sheet::before,.pm-dim,.hn .pm-b::after{transition:none!important}
+}
+@media print{.pm-p,.pm-sheet,.pm-dim{display:none!important}}
+/* /pcmenu-b-1128 */
+/* hover-trace-1128 */
+/* マウスを置いたとき：ボタンの外側の枠が時計回りに描かれては消える（本人 2026-11-28 13:17・14:12。scripts/claude_hover_trace.py）
+   hvk＝真っ黒になっていた青いボタン（青と白い文字を保つ）。暗い所（紺・青の帯）では枠を白に */
+.hvt{position:relative}
+.hvt::after{content:"";position:absolute;inset:-6px;pointer-events:none;opacity:0;
+background:linear-gradient(var(--hvc,#031F39) 0 0) left top/0 3px no-repeat,linear-gradient(var(--hvc,#031F39) 0 0) right top/3px 0 no-repeat,linear-gradient(var(--hvc,#031F39) 0 0) right bottom/0 3px no-repeat,linear-gradient(var(--hvc,#031F39) 0 0) left bottom/3px 0 no-repeat}
+:is([data-sec=hero],[data-sec=num],[data-sec=cta],.kp-ct,.kp-ct-sec,[style*="background: #0B4C84"],[style*="background: #062F54"]) .hvt{--hvc:#FFFFFF}
+@media (hover:hover){
+.hvt:hover{filter:none!important}
+.hvk:hover{background-color:#0B4C84!important;color:#FFFFFF!important}
+.hvk:hover > *{color:inherit}
+.hvt:hover::after{opacity:1;animation:hvTrace 2.4s linear infinite}
+}
+@keyframes hvTrace{
+0%{background-size:0 3px,3px 0,0 3px,3px 0;background-position:left top,right top,right bottom,left bottom}
+12.5%{background-size:100% 3px,3px 0,0 3px,3px 0}
+25%{background-size:100% 3px,3px 100%,0 3px,3px 0}
+37.5%{background-size:100% 3px,3px 100%,100% 3px,3px 0}
+50%{background-size:100% 3px,3px 100%,100% 3px,3px 100%;background-position:left top,right top,right bottom,left bottom}
+50.01%{background-size:100% 3px,3px 100%,100% 3px,3px 100%;background-position:right top,right bottom,left bottom,left top}
+62.5%{background-size:0 3px,3px 100%,100% 3px,3px 100%;background-position:right top,right bottom,left bottom,left top}
+75%{background-size:0 3px,3px 0,100% 3px,3px 100%;background-position:right top,right bottom,left bottom,left top}
+87.5%{background-size:0 3px,3px 0,0 3px,3px 100%;background-position:right top,right bottom,left bottom,left top}
+100%{background-size:0 3px,3px 0,0 3px,3px 0;background-position:right top,right bottom,left bottom,left top}
+}
+@media (prefers-reduced-motion:reduce){.hvt:hover::after{animation:none!important;background-size:100% 3px,3px 100%,100% 3px,3px 100%}}
+/* フッターのリンク：マウスを置くと細い白い線が文字の下に出る（本人 14:12「シンプルな白線細線がでるとか」） */
+@media (hover:hover){footer a[href]:not(.hvt):hover{text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:6px!important;text-decoration-color:currentColor!important}}
+/* /hover-trace-1128 */
+/* no-tel-1128 */
+/* 電話の番号は文字で見せるだけ（tel: のリンクはスマホのメニューの1か所だけ。本人 2026-11-28 14:30） */
+.tel-st{cursor:auto}
+.gw.tel-st,.gw.tel-st:hover{background:#0B4C84!important;color:#FFFFFF!important;border-color:#8DB0CF!important}
+.kp-ask.tel-st:hover{background:inherit}
+.kp-ct-tel.tel-st:hover{background:inherit}
+/* 押せそうに見える塗りの箱（トップの相談の欄・運賃のページ）は、塗りをやめて文字だけにする */
+.ct-tel.tel-st{background:transparent!important;color:#FFFFFF!important;padding-left:0!important;padding-right:0!important;min-height:0!important;justify-content:flex-start!important}
+.utel.tel-st{background:transparent!important;color:#0B4C84!important;border:0!important;padding-left:0!important;padding-right:0!important;min-height:0!important;justify-content:flex-start!important}
+/* /no-tel-1128 */
+/* logo-brush-1128 */
+/* ヘッダーのロゴ：筆のマーク＋達筆の社名（トラックの看板から。本人 2026-11-28 14:33） */
+.lgo{gap:10px!important}
+.lgo svg.lgo-k{width:48px!important;height:48px!important;flex:none}
+.lgo svg.lgo-w{width:auto!important;height:25px!important;aspect-ratio:10.4692;flex:none;display:block}
+@media (max-width:1180px){.lgo svg.lgo-k{width:42px!important;height:42px!important}.lgo svg.lgo-w{height:21px!important}}
+@media (max-width:599px){.lgo{gap:7px!important}.lgo svg.lgo-k{width:34px!important;height:34px!important}.lgo svg.lgo-w{height:17px!important}}
+/* /logo-brush-1128 */
+/* sp-header-float-1128 */
+@media (max-width:599px){
+header.hd2{position:sticky!important;top:0!important;z-index:30!important;background:transparent!important;border-bottom-color:transparent!important;backdrop-filter:none!important;pointer-events:none}
+header.hd2 .lgo,header.hd2 .spmb{pointer-events:auto}
+/* 総点検（11/29、SP-01）：ロゴの地は透明なので、スクロールして本文がロゴの裏に来たら、ロゴは押せないようにする（見えている入力欄を押すとトップへ飛んでいた） */
+html.sph-y header.hd2 .lgo{pointer-events:none}
+header.hd2 .lgo{filter:drop-shadow(0 0 1px #FFFFFF) drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 5px rgba(255,255,255,.85))}
+header.hd2 .spmb{align-self:stretch;background:#0B4C84!important;color:#FFFFFF!important;border:0!important}
+header.hd2 .spmb .ic{stroke:#FFFFFF}
+#top{scroll-margin-top:96px}
+header.hd2 .spmb{transition:transform .28s ease,opacity .28s ease,visibility 0s linear 0s}
+html.sph-hide:not(.spm-lock) header.hd2 .spmb{transform:translateY(-110%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .28s ease,opacity .28s ease,visibility 0s linear .28s}
+}
+@media (max-width:599px) and (prefers-reduced-motion:reduce){header.hd2 .spmb,html.sph-hide:not(.spm-lock) header.hd2 .spmb{transition:none}}
+/* /sp-header-float-1128 */
+/* uf-1128c */
+/* 21:41 本人「全般的に電話番号を濃くする必要はない」→ 番号は本文と同じ太さ。大きい字・白い箱・枠もやめる */
+span.tel-st:not(.gw),.tel-st b,.hd-tel b,.spm-tel b{font-weight:400!important}
+.ti.tel-st,.ft-p .tel-st{color:inherit!important}
+.ct-tel.tel-st > span:last-child{font-weight:400!important;font-size:20px!important}
+.gw.tel-st small{font-weight:400!important}
+.oc .tel.tel-st{display:block!important;min-height:0!important;margin:2px 0 0!important;font-size:16px!important;line-height:1.8}
+.fw.tel-st{border-color:transparent!important;padding:0 4px!important}
+.kp-ct-tel.tel-st{background:transparent!important;color:#FFFFFF!important;min-height:0!important;padding:0!important;font-size:22px!important;justify-content:flex-start!important}
+.kp-ct-tel.tel-st svg{width:20px!important;height:20px!important}
+/* 番号が行の途中で折れないように（スマホで「024-585-｜3384」になっていた） */
+.ti.tel-st,.oc .tel.tel-st,.ft-p .tel-st,span.tel-st[class="tel-st"]{white-space:nowrap}
+/* フッター：下の段（コピーライトの行）に、プライバシーポリシーと運送約款を小さく */
+.ft-cp{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px}
+.ft-sm{display:flex;flex-wrap:wrap;gap:0 20px}
+.ft-sm a{display:inline-flex;align-items:center;min-height:44px;color:#C9D6E2;text-decoration:none}
+@media (hover:hover){.ft-sm a:hover{color:#FFFFFF;text-decoration:underline}}
+/* スマホのフッター：まとまりの見出しを出し、まとまりごとに2列（まとまりをまたいで混ざっていた） */
+@media (max-width:599px){
+.ft .ft-nav.ft-g3{display:flex!important;flex-direction:column;gap:14px!important}
+.ft-g3 .ft-col{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
+.ft-g3 .ft-h{display:block!important;grid-column:1/-1;margin:0!important}
+.ft-g3 a{word-break:auto-phrase}
+}
+.ft-sm a[aria-current]{color:#FFFFFF}
+/* /uf-1128c */
+/* qa-fixes-1129b */ /* PC-02：印刷（FAX の依頼書）では、区切りの絵と、試作メモだけを包む箱（下の余白 40px）を出さない */
+@media print{.dv{display:none!important}div:has(> p.memo:only-child){display:none!important}}
+/* /qa-fixes-1129b */
+/* qa-fixes-1129c */ .nw{white-space:nowrap} /* V-10：本文の最後の行が1文字だけにならないように（対応するブラウザだけ） */ p,li,dd,td{text-wrap:pretty}
+/* qa-fixes-1129d */ html{-webkit-text-size-adjust:100%;text-size-adjust:100%} .spb-x{display:none} button[aria-expanded="true"] > .spb-l{display:none} button[aria-expanded="true"] > .spb-x{display:inline} @media (max-width:599px){#faq,#rkf,#rkest,#tsumu,#area,#fleet{scroll-margin-top:64px}} @media (max-width:959px) and (pointer:coarse){.pr{display:none!important}}
+/* qa-fixes-1129e */ .hd-tel span span{opacity:1} .skip{position:absolute;left:8px;top:-80px;z-index:200;padding:12px 18px;background:#0B4C84;color:#FFFFFF;font-size:16px;font-weight:700;text-decoration:none} .skip:focus{top:8px;outline:3px solid #2E8B4E;outline-offset:2px} h1#main:focus{outline:none} @media print{.skip{display:none}}
+/* design-a-1202 */
+/* ============================================================
+   designer（2026-12-02）案A：無骨さを和らげる共通の手直し
+   どのページでも最後に読み込む（今の CSS の後ろに足す）。
+   中身：角の丸み・影・太字の段差・カード上辺の太線・ボタンの高さ
+   ============================================================ */
+:root{
+  --r-s:4px;   /* ボタン・入力欄・タブ・札 */
+  --r-m:8px;   /* カード・パネル */
+  --r-l:12px;  /* 写真を敷いた大きな帯（採用・運賃の目安・一般貨物） */
+  --line:#D8E1E8;
+  --sh-1:0 1px 2px rgba(3,31,57,.05),0 4px 14px rgba(3,31,57,.06);
+  --sh-2:0 2px 4px rgba(3,31,57,.06),0 12px 28px rgba(3,31,57,.12);
+}
+
+/* --- 1. ボタン・入力欄・タブ・札：角を 4px に ------------------- */
+:is(.bt,.btn,.gw,.fw,.bz-go,.hb,.hb2,.cpb,.nx,.bgl-cat,.ar-cat,.fr-bt,.lnk.bt,
+    .ar3-panel a.go,.ocb a.go,.cv-tab,.ptab a,label.sg,label.ck,.skip,
+    select,input:not([type=checkbox]):not([type=radio]),textarea,
+    .cv-badge,.blx-c,.blx-new,.bgl-c,.rq,.op){border-radius:var(--r-s)!important}
+
+/* --- 2. カード・パネル：角 8px、上辺の 3〜4px の紺線をやめて影に --- */
+:is(.ar3-panel,.cv-panel,.blx-f,.blx-s,.cp-num,.cp-soc,
+    .jg-idx a,.jg-runs li,.jg-cars li,.jg-flow li,.lu-m,.vd,.tm-w,
+    .rke,.kp-main,.kp-price > div,.kp-pic li,.kp-scene,.kp-card,
+    .uf,.ua,aside.af,.qx,.naq-l,.ac,.oc,.kc,.vtw,.rc,.bgl-card,
+    .ar-prev,.ar-next,.bz-c,.fr-c){
+  border-radius:var(--r-m)!important;
+}
+:is(.ar3-panel,.cv-panel,.blx-f,.blx-s,.cp-num,.cp-soc,
+    .jg-idx a,.jg-runs li,.jg-cars li,.lu-m,.vd,.naq-l,.oc,.kc,.bgl-card){
+  border-top-width:1px!important;border-top-color:var(--line)!important;
+  box-shadow:var(--sh-1);
+}
+/* 写真が角からはみ出さないように */
+:is(.blx-f,.bgl-card,.kp-card,.kp-main,.bz-c,.fr-c,.dkc,.rec,.kp-ct,.vd-fig,.vd-load,.jg-fit,.ar-box){overflow:hidden}
+:is(.vd-fig,.vd-load,.jg-fit,.ar-box,.kp-ph){border-radius:6px}
+/* 写真を敷いた大きな帯 */
+:is(.dkc,.rec,.kp-ct){border-radius:var(--r-l)!important}
+[data-sec=biz] a.go.dkc,[data-sec=fare] a.fr-c,a.rec{border-radius:var(--r-l)!important}
+
+/* リンクになっているカードだけ、触れたときに少し浮かせる（動きは 2px まで） */
+@media (hover:hover){
+  :is(a.blx-f,a.bgl-card,a.cp-num,a.cp-soc,.jg-idx a,a.bz-c,a.fr-c,a.rec,.ar-prev,.ar-next){
+    transition:box-shadow .2s ease,transform .2s ease}
+  :is(a.blx-f,a.bgl-card,a.cp-num,a.cp-soc,.jg-idx a,a.bz-c,a.fr-c,a.rec,.ar-prev,.ar-next):hover{
+    box-shadow:var(--sh-2);transform:translateY(-2px)}
+}
+@media (prefers-reduced-motion:reduce){
+  :is(a.blx-f,a.bgl-card,a.cp-num,a.cp-soc,.jg-idx a,a.bz-c,a.fr-c,a.rec,.ar-prev,.ar-next):hover{transform:none}
+}
+
+/* --- 3. 太字の段差：ラベルは 500、太字は見出し・数字・ボタンだけ ---
+   読み込みを family=Noto+Sans+JP:wght@400;500;700 に変える（500 を足す） */
+:is(dt,th,figcaption,.cv-h,.cv-use li,label.fl,label.pl-l,.qpl-l,.jg-fit span,
+    .bgl-c,.blx-c,.ar-cat,.vd-load .cv-h,.ev b,.pm-b,header nav a:not(.hb):not(.hb2):not(.bt)){font-weight:500!important}
+.pm-b,header nav a:not(.hb):not(.hb2):not(.bt){color:#17232D}
+
+/* --- 4. ボタンの高さを 2 段にそろえる（大 56px・標準 48px） ------ */
+@media (min-width:600px){
+  :is(.bt,.btn,.gw,.fw,.bz-go,.fr-bt,.jg-b1,.jg-b2,.sbm){min-height:48px!important;height:auto!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important}
+  [data-sec=hero] a.bt,a.bt.blx-mb,a.bt.sbm{min-height:56px!important;height:56px!important;box-sizing:border-box!important}
+  :is(.bt,.btn,.gw,.fw,.bz-go,.fr-bt){font-size:16px!important;padding-left:24px!important;padding-right:24px!important}
+}
+
+/* --- 3の続き：表の見出し（dt）は 500＋灰色にして、値（dd）と段差をつける --- */
+:is(.cp-dl,.ct,.jg-dl,.cv-spec,.kp-dl,.rk-dl,.pv-c,.jg-spec) dt{color:#4F6475!important}
+
+/* --- 4の続き：スマホ（599px以下）はボタンを全部 52px・15px に --- */
+@media (max-width:599px){
+  :is(.bt,.btn,.gw,.fw,.bz-go,.fr-bt,.jg-b1,.jg-b2,.sbm){min-height:52px!important;height:auto!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important;font-size:16px!important}
+}
+
+/* --- 5. 事業案内の3枚と運賃の目安の帯：脱色した写真の透かしをやめ、白地（運賃は薄い青）＋線画アイコンだけにする --- */
+[data-sec=biz] .bz-r > .bz-c:nth-child(n){background-image:none!important;background-color:#FFFFFF!important}
+[data-sec=fare] a.fr-c{background-image:none!important;background-color:#EAF1F8!important}
+
+/* D-10：薄い青灰の地色をそろえる（#F7FAFC → #F4F7F9） */
+.ar-box{background:#F4F7F9!important}
+
+/* design-b-1202 */
+:root{--accent:#E9A23B}
+:is([data-sec=area],[data-sec=biz],[data-sec=cars],[data-sec=blog],[data-sec=corp],[data-sec=num],[data-sec=cta]) h2,
+:is(.jg-hd,.sy-sec,section.sec) > h2{position:relative}
+:is([data-sec=area],[data-sec=biz],[data-sec=cars],[data-sec=blog],[data-sec=corp],[data-sec=num],[data-sec=cta]) h2::before,
+:is(.jg-hd,.sy-sec,section.sec) > h2::before{content:"";position:absolute;left:0;top:-12px;width:28px;height:3px;background:var(--accent)}
+.cv-use li::before{background:var(--accent)!important}
+div:is(:has(> .wrap.pt),:has(> .pt.ub)){background:linear-gradient(90deg,#062F54 0%,#062F54 42%,rgba(6,47,84,.86) 62%,rgba(6,47,84,.55) 100%),url(img/9fe9d21f2de82d310959a63fcc26d45e.jpg) right 35%/58% auto no-repeat,#062F54!important}
+@media (max-width:599px){div:is(:has(> .wrap.pt),:has(> .pt.ub)){background:linear-gradient(180deg,rgba(6,47,84,.78) 0%,#062F54 70%),url(img/9fe9d21f2de82d310959a63fcc26d45e.jpg) center 30%/cover no-repeat,#062F54!important}}
+@media print{div:is(:has(> .wrap.pt),:has(> .pt.ub)){background:#062F54!important}}
+/* design-team-1202 */
+/* 12-02 昼 見た目のブラッシュアップ・チーム（4人）の A の直し。本人 10:43「作業できない時間にチームで検討してブラッシュアップ」
+   順番：文字と細部（v_detail）→ 下層ページ（v_sub）→ フォームとスマホ（v_form）→ トップ（v_top）。報告は /tmp/qa4/*.md */
+
+/* v_detail 12-02 */
+/* 1. 半端な文字の大きさ（11・12.5・13.5・14.5・15.5・16.5・21px）を段（12・13・14・15・16・22px）に寄せる */
+/* 2. フッターの住所：「電話 024-585-3384」の行だけ高さ 44px になり、行間がそろわない → ほかの行と同じ高さにする */
+/* 3. 印刷：紺の帯とフッターの白い字が、紙では薄い灰色になる → 印刷のときだけ濃い字にする */
+/* 4. 白地の灰色の字を2段（#17232D・#4F6475）に、細い線の色を #D8E1E8 にまとめる */
+/* 5. 小さなアイコン（外部リンク・電話・メニューの矢印）の線の太さを 1.5px にそろえる */
+/* 6. PC で 1 行が 57〜77 字になる注記・導入文・規程の本文を 42 字前後で折り返す */
+
+/* ---- 1. 文字の大きさの段 ---- */
+/* 11 → 12（地図の出典。D-12 の直しがまだ当たっていない） */
+html body figcaption.map-src{font-size:13px!important}  /* 地図の出典（.ar3-src）は 12px にすると 390 で県名とボタンに重なるので今のまま */
+/* 12.5 → 12（地図の方面の札・PC メニューの説明。メニューの説明は 13px にすると「中古トラック・商用車を自走で納車」が2行に折れる） */
+html body .pm-d{font-size:13px!important}  /* 地図の札（.ar3-chip）は v_top の T-03 の大きさにする */
+/* 12.5 → 13（読ませる補足：入力欄の補足、選択肢の補足、仕様の表の頭） */
+html body :is(label.fl > small,label.sg .rb-s,table.vt thead th){font-size:14px!important}
+/* 13.5 → 13（ラベル・注記・札） */
+html body :is(table.tm thead th,form > p.np,.jg-sub,.ar-cl a){font-size:14px!important}
+/* 14.5 → 14（仕様の表・箇条書き・注記・カードの説明） */
+html body :is(.vd-info .cv-spec dt,.vd-info .cv-spec dd,.vd-info ul.cv-use > li,.bz-ds,.ar-sb .bgl-t,p.sy-note,p.kp-ct-s,.kp-dl dt,.kp-dl dd){font-size:15px!important}
+/* 15.5 → 15（説明の段落） */
+html body :is(p.cv-desc,p.sec-l,.kp-b > p,p.kp-ask2){font-size:16px!important}
+/* 16.5 → 16（記事の本文の囲み） */
+html body p.ar-box{font-size:17px!important}
+@media (min-width:600px){
+  html body :is(figure.vd-v > figcaption){font-size:14px!important}                 /* 12.5 → 13 */
+  html body .lu-s{font-size:15px!important}                                         /* 13.5 → 14 */
+  html body :is(.cv-grid .cv-spec dt,.cv-grid .cv-spec dd,.cv-grid ul.cv-use > li){font-size:15px!important} /* 14.5 → 14 */
+  html body :is(p.pv-p,ul.pv-l,ol.pv-l){font-size:17px!important}                   /* 15.5 → 16（読むためのページ） */
+  html body :is(.bgl-b .bgl-t,p.jg-lead){font-size:17px!important}                  /* 16.5 → 16 */
+  html body .blx-fb .blx-t{font-size:22px!important}                                /* 21 → 22（カードの題の段） */
+}
+@media (max-width:599px){
+  html body :is(.jg-dl dt,button.bgl-cat,.gtxt p.k,.u.r p.k,.gtxt p.lap2){font-size:14px!important} /* 13.5 → 13 */
+  html body p.jg-lead{font-size:16px!important}                                     /* 15.5 → 15 */
+}
+
+/* ---- 2. フッターの住所の行間 ---- */
+/* 電話番号は文字だけ（tel: のリンクではない）なので、押す大きさ 44px は要らない */
+footer.ft .ft-p .tel-st{display:inline!important;min-height:0!important}
+
+/* ---- 3. 印刷 ---- */
+@media print{
+  :is(section[data-sec=hero],section[data-sec=num],section[data-sec=cta],footer.ft,.dkc,a.rec,.kp-ct,.dest,
+      [style*="background: #0B4C84"],[style*="background: #062F54"],[style*="background: #071A29"],[style*="background:#0B4C84"],[style*="background:#062F54"])
+    :is(h1,h2,h3,h4,p,span,b,strong,a,li,dt,dd,small,div,label){color:#17232D!important;text-shadow:none!important}
+  :is(section[data-sec=hero],section[data-sec=num],section[data-sec=cta],footer.ft,.dkc,a.rec,.kp-ct,.dest) :is(a.bt,a.gw,a.btn,.bz-go){border-color:#7A8C9C!important;background:transparent!important}
+}
+
+/* ---- 4. 色の段 ---- */
+html body .ar3-chip{color:#17232D!important}          /* #3A4853 → 本文の色 */
+html body label.fl.qpl-l{color:#17232D!important}     /* #3A4853 → 本文の色 */
+html body span.ph{color:#4F6475!important}            /* #55606A → 補足の灰色 */
+html body div.ar3-panel{border-color:#D8E1E8!important} /* #D3DDE6 → 線の色 */
+html body div.qx-b{border-color:#D8E1E8!important}    /* #E4EAEF → 線の色 */
+
+/* ---- 5. 小さなアイコンの線 ---- */
+html body :is(svg.ic.ext,.hd-tel svg.ic,svg.pm-c) :is(path,line,polyline,circle,rect){vector-effect:non-scaling-stroke;stroke-width:1.5px!important}
+
+/* ---- 6. 1行の長さ（PC）：注記・導入文・規程の本文が 1 行 57〜77 字になる → 42 字前後で折り返す ---- */
+@media (min-width:600px){
+  html body :is(p.sy-note,p.sec-l,p.pv-p,ul.pv-l,ol.pv-l){max-width:42em}
+}
+
+/* v_sub 12-02 */
+/* 下層ページの一貫性と細部（A：本人の判断なしで当ててよいものだけ）。全ページの最後（design-b-1202 の後ろ）に足す。IDは /tmp/qa4/v_sub.md と同じ */
+/* VS-01 帯（またはタブ）の下から最初の中身までを PC 48px・スマホ 32px にそろえる（今は 24〜92px の9通り） */
+/* VS-02a 事業案内：アイコン付きの見出しで琥珀の線が 68px 右にずれていたのを、欄の左端にそろえる */
+/* VS-02b 数字と輸送の実績・会社概要の欄見出しにも琥珀の線を付ける（小札が上にある所は小札の上に） */
+/* VS-03 白い枠のカードは全部に薄い影（灰色の地の箱は影なし）。今は同じページの中で付いている所と無い所が混ざる */
+/* VS-04 表の頭を1つの形に（灰の 13px・500＋下に紺 2px）。JRコンテナの頭の線を左の列まで通す。プライバシーの表の上を紺 2px に */
+/* VS-05 JRコンテナ・プライバシーほか：灰色の区切り線と琥珀の線が二重になる所は区切り線を消す（欄の高さは変えない） */
+/* VS-06 欄見出しの大きさを事業案内と同じ clamp(24px,2.8vw,30px)・スマホ 22px に。車両情報の車種の題は 26→22px に */
+/* VS-07a 会社概要・数字のタブ：下の角の丸みで紺が覗くので、上の角だけ丸める */
+/* VS-07b 左に太線のある箱：線を 4→3px にし、左の角を直角に（線が角の丸みで曲がって見えていた） */
+
+/* ---- VS-01 ---- */
+@media (min-width:600px){
+  .jg-idx{margin-top:48px!important}
+  main.sy{padding-top:0!important}
+  main.sy > .wrap:first-of-type{padding-top:60px!important}
+  main.wrap:has(> div > section.sec){padding-top:0!important}
+  main.wrap > div > section.sec:first-of-type{padding-top:60px!important}
+  main.um{padding-top:48px!important}
+  main > section.ss:first-of-type{padding-top:60px!important}
+  main.bgl{padding-top:48px!important}
+  main.ar-w{padding-top:48px!important}
+}
+@media (max-width:599px){
+  .jg-idx{margin-top:32px!important}
+  main.sy{padding-top:44px!important}
+  main.wrap:has(> div > section.sec){padding-top:0!important}
+  main.wrap > div > section.sec:first-of-type{padding-top:44px!important}
+  main.um{padding-top:32px!important}
+  main > section.ss:first-of-type{padding-top:44px!important}
+  main.ar-w{padding-top:32px!important}
+}
+
+/* ---- VS-02a ---- */
+.jg-hd > .jg-ic + h2::before{left:-68px!important}
+
+/* ---- VS-02b ---- */
+:is(section.ss h2.h2:not(.lab + h2),section.ss h2.lab,section.ss p.lab:has(+ h2.h2)){position:relative}
+:is(section.ss h2.h2:not(.lab + h2),section.ss h2.lab,section.ss p.lab:has(+ h2.h2))::before{content:"";position:absolute;left:0;top:-12px;width:28px;height:3px;background:var(--accent,#E9A23B)}
+
+/* ---- VS-05 ---- */
+section.sec + section.sec:has(> h2){border-top-color:transparent!important}
+/* JRコンテナ：区切り線が無くなった分、欄の頭の余白を 34→28px（プライバシーと同じ）。見出しを 30px にした分と相殺して欄の高さを変えない */
+main.wrap:has(.kp-main) section.sec + section.sec:has(> h2){padding-top:28px!important}
+
+/* ---- VS-06 ---- */
+@media (min-width:600px){
+  :is(.sy-sec > h2.sy-h2,section.ss h2.h2,main.wrap:has(.kp-main) section.sec > h2){font-size:clamp(24px,2.8vw,30px)!important}
+  .vd-h h3{font-size:22px!important}
+}
+@media (max-width:599px){
+  .jg-hd h2{font-size:22px!important}
+}
+
+/* ---- VS-04 ---- */
+.tm thead th{background:none!important;color:#4F6475!important;font-size:14px!important;font-weight:500!important;border-bottom:2px solid #031F39!important}
+.kp-tb thead td{border-bottom:2px solid #031F39!important}
+.pv-u{border-top:2px solid #031F39!important}
+.pv-u th{color:#4F6475!important}
+
+/* ---- VS-03 ---- */
+:is(.jg-flow li,.tm-w,.kp-main,.kp-card,.ua,.ac,.vtw,.rc,.ar-prev,.ar-next){box-shadow:var(--sh-1,0 1px 2px rgba(3,31,57,.05),0 4px 14px rgba(3,31,57,.06))}
+.ua{background:#FFFFFF}
+
+/* ---- VS-07a ---- */
+nav.ptab a[href]{border-radius:var(--r-s,4px) var(--r-s,4px) 0 0!important}
+
+/* ---- VS-07b ---- */
+:is(.vd-load,.ar-box){border-left-width:3px!important;border-top-left-radius:0!important;border-bottom-left-radius:0!important}
+
+/* v_form 12-02 */
+/* F-01 入力欄を押したときの枠：緑の太枠をやめ、紺の縁と薄い紺のにじみにする（エラーの欄は赤のにじみ）。Tab で動かすときのリンク・ボタンの緑の枠はそのまま */
+/* F-02 選ぶ欄（相談フォーム・陸送のフォーム・運賃の目安の都道府県・車種など）の矢印：ブラウザの小さな矢印をやめ、FAQ・閉じた箱と同じ紺の山形の印にそろえる（選べないときは灰色） */
+/* F-03 フォームの欄の名前：積み地・降ろし地（14px 太字）と荷姿と量・お名前（13px）で段が違っていたのを 15px にそろえ、都道府県・市区町村の小見出しは 13px の灰色に下げる。段の番号の見出しは 17px */
+/* F-04 エラーのまとめの箱：直角・2px の赤枠だけ浮いていたのを、角 8px・1px の枠＋欄のエラーと同じ「!」の丸にそろえる。段の番号の四角も角 4px */
+/* F-05 エラー文とまとめの箱、フォームの段落の行の長さをそろえ、最後の行が1字だけになるのを防ぐ（陸送 1280 の「…選んでくださ／い」） */
+/* F-06 「積み降ろしの条件」の横の「あてはまるものに印」：任意の札と同じ形で、札に見えていた → ふつうの小さな説明の字にする。あわせて必須・任意の札が 320 で「任／意」と札の中で折れないようにする */
+/* F-07 フッターの電話の行だけ高さ 44px の箱のまま残っていて、連絡先の行間がばらつく（11/29 V-15 の原因）→ ふつうの文字の行に戻す */
+/* F-08 404：電話の行が枠の見えないボタンの形のまま残り、PC ではボタンの列に並び、スマホでは 13px 左にずれる → ボタンの下に1行で、灰色の字で置く */
+/* F-09 送信完了：絵の箱だけ角が直角だったのを 8px にそろえる */
+
+/* ---- F-01 ---- */
+:is(form .fl,form.uf) :where(input:not([type=checkbox]):not([type=radio]),textarea,select):focus{
+  outline:2px solid transparent!important;outline-offset:0!important;
+  border-color:#0B4C84!important;box-shadow:0 0 0 1px #0B4C84,0 0 0 5px rgba(11,76,132,.16)!important}
+:is(form .fl,form.uf) :is(input,textarea,select)[aria-invalid="true"]:focus{
+  border-color:#B3261E!important;box-shadow:0 0 0 1px #B3261E,0 0 0 5px rgba(179,38,30,.14)!important}
+
+/* ---- F-02 ---- */
+:is(form .fl,form.uf) select{
+  -webkit-appearance:none!important;appearance:none!important;
+  padding-right:26px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%230B4C84' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 9px center!important;background-size:11px 7px!important;
+  text-overflow:ellipsis}
+:is(form .fl,form.uf) select:disabled{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%23A3B1BD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  cursor:not-allowed}
+
+
+/* ---- F-03 ---- */
+form:has(.fsw) .fs2 > legend,
+form:has(.fsw) label.fl:not(.qpl-l){font-size:16px!important;font-weight:500!important;color:#031F39!important}
+form:has(.fsw) label.qpl-l{font-size:14px!important;font-weight:400!important;color:#4F6475!important}
+form:has(.fsw) .fsw > .fs > legend{font-size:17px!important}
+
+/* ---- F-04 ---- */
+form .fes{display:flex;align-items:flex-start;gap:10px;border:1px solid #B3261E!important;border-radius:8px!important;font-size:16px!important}
+form .fes::before{content:"!";content:"!" / "";flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-top:3px;border-radius:50%;background:#B3261E;color:#FFFFFF;font-size:14px;font-weight:700;line-height:1}
+.fsw > .fs > legend::before{border-radius:4px}
+
+/* ---- F-05 ---- */
+form .fe,form:has(.fsw) p,form .fes{text-wrap:balance}
+
+/* ---- F-06 ---- */
+form .fs2 > legend > .op.op-h{border:0!important;padding:0!important;margin-left:10px!important;font-size:14px!important;font-weight:400!important;color:#4F6475!important;background:none!important}
+
+form :is(.rq,.op){white-space:nowrap}
+
+/* ---- F-07 ---- */
+.ft-p .tel-st{display:inline!important;min-height:0!important}
+
+/* ---- F-08 ---- */
+main.km:has(> .dest) .fw.tel-st{flex:1 1 100%!important;grid-column:1/-1;justify-content:center!important;min-height:0!important;margin-top:6px;padding:0!important;border:0!important;background:none!important;color:#4F6475!important;font-weight:400!important;font-size:16px!important}
+
+/* ---- F-09 ---- */
+main.km > div:has(> svg){border-radius:8px}
+
+/* v_top 12-02 */
+/* トップ（Main）だけに効くものは section[data-sec=…] で絞る（Sharyo の <main data-sec=cars> には当たらない） */
+/* T-01 会社情報：琥珀の線が小札「会社情報」の字に重なり、「会社」だけに下線を引いたように見える → 線を小札の上へ移す（トップのみ） */
+/* T-02 対応エリア（599px以下）：見出しの頭の線が欄の overflow:hidden で切れて消えている → 見出しの上の余白を 27→36px にして、線をその中に置き直す */
+/* T-03 地図の札：「北東北方面」の右の縁が 360・390 とも画面の右端に接している（余白 0.2〜0.8px）。秋田県の字にも横づけになっている → 419px以下は札を少し小さくして、左へ20px・下へ15px（秋田県と宮城県の字の間）へずらす。札3つと「国見町」も角4px、札の字は 12.5→13px にそろえる */
+/* T-04 相談の帯：「ご用件から選ぶ」の3つが同じ枠線ボタンで、主の「輸送のご相談・お見積もり」が目立たない → 一番上の画面の主ボタンと同じ白地にする */
+/* T-05 一番上の画面：「運賃の目安を試算する→」の矢印が下線の終わりに詰まっている → 字と矢印の間を 0.3em あける */
+/* T-06 スマホ（599px以下）：欄の上下の余白が 24〜40px でばらつく → 事業案内・運賃の目安・車両情報・会社情報・採用・相談を 40px にそろえる（ブログ・数字は今も 40px） */
+
+/* --- T-01 --- */
+section[data-sec=corp] h2::before{display:none!important}
+section[data-sec=corp] p.it:has(+ h2){position:relative}
+section[data-sec=corp] p.it:has(+ h2)::before{content:"";position:absolute;left:0;top:-12px;width:28px;height:3px;background:var(--accent,#E9A23B)}
+
+/* --- T-02 --- */
+@media (max-width:599px){
+  section[data-sec=area] h2{padding-top:36px!important}
+  section[data-sec=area] h2::before{top:24px}
+}
+
+/* --- T-03 --- */
+.ar3-chip{border-radius:4px;font-size:14px}
+.ar3-kunimi{border-radius:4px}
+@media (max-width:419px){
+  /* 北東北方面（.ar3-geo の中の2つめの span）。420px以上は今の位置で端に余裕がある */
+  .ar3-geo > span.ar3-chip:nth-of-type(2){transform:translate(-20px,15px);padding:1px 8px;font-size:13px;line-height:1.6}
+}
+
+/* --- T-04 --- */
+section[data-sec=cta] .ct-gw > a.gw:first-of-type{background:#FFFFFF!important;color:#0B4C84!important;border-color:#FFFFFF!important}
+@media (hover:hover){
+  section[data-sec=cta] .ct-gw > a.gw:first-of-type:hover{background:#EAF1F8!important;border-color:#EAF1F8!important;color:#0B4C84!important}
+}
+
+/* --- T-05 --- */
+.h-un a span[aria-hidden="true"]{margin-left:.3em}
+
+/* --- T-06 --- */
+@media (max-width:599px){
+  section:is([data-sec=biz],[data-sec=cars],[data-sec=corp],[data-sec=cta]) > :first-child{padding-top:40px!important;padding-bottom:40px!important}
+  section:is([data-sec=fare],[data-sec=rec]) > :first-child{padding-bottom:40px!important}
+}
+/* v_judge 12-02 */
+/* J-01 トップ・対応エリア（599px以下）：T-02 で見えるようになった琥珀の線が画面の左端（x=0）に付き、見出しの字（x=18）より左に出ている → 字の頭にそろえる */
+/* J-02 フォーム（相談・陸送）：F-05 の text-wrap:balance で「（回送）／は陸送のページ…」「赤い枠の欄をご／確認」「市／区町村」と語の途中や助詞の頭で折れる → 段落は pretty、エラー文は balance のまま、どちらも文節で折る */
+/* J-03 印刷：VD-03 で紺の帯の字を濃い色にしたが、「背景のグラフィック」を入れて印刷すると紺の地に濃い字になり読めない → 印刷のときは紺の帯の地も消して、どちらの設定でも白地に濃い字にする */
+/* J-04 トップの地図（359px以下）：T-03 でずらした「北東北方面」の札が「宮城県」の字に接する（320 で 4px 重なる）→ 札の上下の余白を詰めて、下へのずらしを 15→13px に */
+/* J-05 会社概要「取り組み」：「職親プロジェクトのサイトを見る」の外部リンクの印だけ 40px（ほかは 14px）→ 14px にそろえる */
+
+/* ---- J-01 ---- */
+@media (max-width:599px){
+  section[data-sec=area] h2::before{left:18px!important}
+}
+
+/* ---- J-02 ---- */
+form .fe,form .fes{word-break:auto-phrase}
+form:has(.fsw) p:not(.fe):not(.fes){text-wrap:pretty;word-break:auto-phrase}
+
+/* ---- J-03 ---- */
+@media print{
+  :is(section[data-sec=hero],section[data-sec=num],section[data-sec=cta],footer.ft,.dkc,a.rec,.kp-ct,.dest,
+      [style*="background: #0B4C84"],[style*="background: #062F54"],[style*="background: #071A29"],[style*="background:#0B4C84"],[style*="background:#062F54"]),
+  :is(section[data-sec=hero],section[data-sec=num],section[data-sec=cta],footer.ft,.dkc,a.rec,.kp-ct,.dest) :is(div,section,a,span,p)
+    {background-color:transparent!important;background-image:none!important;box-shadow:none!important}
+  :is(section[data-sec=hero],section[data-sec=num],section[data-sec=cta],footer.ft,.dkc,a.rec,.kp-ct,.dest)::before,
+  :is(section[data-sec=hero],section[data-sec=num],section[data-sec=cta],footer.ft,.dkc,a.rec,.kp-ct,.dest)::after,
+  :is(section[data-sec=hero],section[data-sec=num],section[data-sec=cta],footer.ft,.dkc,a.rec,.kp-ct,.dest) :is(div,a)::before,
+  :is(section[data-sec=hero],section[data-sec=num],section[data-sec=cta],footer.ft,.dkc,a.rec,.kp-ct,.dest) :is(div,a)::after
+    {background-image:none!important}
+  :is(section[data-sec=hero],section[data-sec=num],section[data-sec=cta],footer.ft,.dkc,a.rec,.kp-ct,.dest) img:not([src$=".svg"]){display:none!important}
+  html body [data-sec=biz] :is(div,a).dkc{background-color:transparent!important;background-image:none!important;border-color:#7A8C9C!important}
+}
+
+/* ---- J-04 ---- */
+@media (max-width:359px){
+  .ar3-geo > span.ar3-chip:nth-of-type(2){transform:translate(-20px,13px)!important;padding:0 7px!important;line-height:1.45!important}
+}
+
+/* ---- J-05 ---- */
+div.ac a > svg.ic.ext{width:14px!important;height:14px!important;flex:none}
+/* ext-fixes-1203 */
+/* 12-03 DESIGN.md（Google Labs の仕様で作った会社HPの見た目の決まり）から外れていた1〜2か所だけの値を、近い段に寄せる。
+   12/2 に文字の大きさを段にそろえた時の取りこぼしと、ほぼ同じ色・角の丸みのそろえ。見た目の差は 0.5〜1px・ほぼ同じ色だけ。
+   D-01 14.5px→14px（JRコンテナの表の頭・事業案内の流れの説明） D-02 13.5px→13px・12.5px→12px（スマホ） D-03 19px→20px（数字と輸送の実績の割合。1000px 以上）
+   D-05 車両情報の図の札の角 3px→4px D-06 紺の地の上の淡い字 #DCE7F0→#D6E4F0 D-07 404 の琥珀 #F2A93B→#E9A23B D-08 細い線 #E3EAF0→#D8E1E8
+   入れていない物（本人が見て決める）：D-04 車両情報・JRコンテナの3番目の灰色、D-09 行間 1.65→1.6・1.95→1.9 */
+/* D-01 */
+html body ol.jg-flow > li > span{font-size:15px!important}
+@media (min-width:600px){html body table.kp-tb > tbody > tr > th{font-size:15px!important}}
+/* D-02 */
+@media (max-width:599px){
+  html body :is(table.kp-tb > tbody > tr > td, table.kp-tb > tbody > tr > td span.nw){font-size:14px!important}
+  html body .naq-l span.naq-b{font-size:13px!important}
+}
+/* D-03 */
+@media (min-width:1000px){
+  html body div.kg > div.rc > p.r :is(span,i){font-size:20px!important}
+  html body div.kg > div.rc > p.r span span{font-size:inherit!important}
+}
+/* D-05 */
+html body div.vd-c > span.vd-l{border-radius:4px!important}
+/* D-06 */
+html body div.kp-ct-tx > p.kp-ct-s,html body div.kp-ct-tx > p.kp-ct-s :is(a.kp-tl,span.nw){color:#D6E4F0!important}
+/* D-07 */
+html body main.km > div.dest > :is(b,span){color:#E9A23B!important}
+/* D-08 */
+html body :is(article.vd > div.vd-fig,div.kg > div.rc > dl){border-color:#D8E1E8!important}
+/* H-01（12-03 昼）トップのヘッダーが透明な時（ほかのページから戻って一番上にいる時）、PC のメニューの3つのボタン（輸送サービス・関連事業・会社情報）が
+   紺の写真の上で濃い字のまま読めなかった。12/2 の「メニューの字を #17232D に」が、ボタンの「ヘッダーの色に従う」（claude_pcmenu_b.py の color:inherit）を上書きしていた。
+   ボタンはヘッダーの色に従わせる：白い地では採用情報と同じ紺 #031F39、透明な時は白。スマホ（960px 未満）は関係しない */
+@media (min-width:960px){header.hd2 .pm-b{color:inherit}}
+
+/* K-01（12-03 夜）折らないかたまり。開きかっこが行の終わりに残らないようにする所で使う（.nw は359px以下で解けるので別の名前） */
+.kk{white-space:nowrap}
+
+/* M-01（12-03 夜 本人「横線が太くなるだけでわからん。ポインタを置いたまとまりに枠線・うっすら色。トラックの線画を使うとか。センスは任せる」）
+   PC のメニュー：上のボタンに合わせたまとまりに、うっすら色の地と枠を出し、見出しの線の右の端に線画のトラックが走ってきて止まる（0.35秒・1回）。
+   地と枠とトラックは疑似要素で描くので、中身の位置と高さは変わらない */
+@media (min-width:960px){
+  .pm-p::before{content:"";position:absolute;z-index:-1;top:-14px;right:-8px;bottom:-10px;left:-8px;border:1px solid #B9C7D3;border-radius:8px;background:#EEF3F8;opacity:0;transition:opacity .15s ease-out;pointer-events:none}
+  .pm-g.open .pm-p::before{opacity:1}
+  .pm-p::after{content:"";position:absolute;top:-6px;right:14px;width:30px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16' fill='none' stroke='%230B4C84' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1.5' width='17' height='10' rx='.8'/%3E%3Cpath d='M18 5h5.2l4.3 3.6v2.9H18zM21.6 5v3.6h5.9'/%3E%3Ccircle cx='7' cy='12.6' r='2.2' fill='%23EEF3F8'/%3E%3Ccircle cx='22.6' cy='12.6' r='2.2' fill='%23EEF3F8'/%3E%3C/svg%3E") no-repeat center/contain;opacity:0;transform:translateX(-44px);transition:opacity .1s ease-out,transform 0s .1s;pointer-events:none}
+  .pm-g.open .pm-p::after{opacity:1;transform:none;transition:opacity .15s ease-out,transform .35s cubic-bezier(.2,.7,.2,1)}
+  .pm-g.open .pm-p a:hover{background:#FFFFFF;box-shadow:0 0 0 1px #B9C7D3}
+  .pm-g.open .pm-p a[aria-current]{background:#FFFFFF}
+  .pm-g.open .pm-p a[aria-current]:hover{box-shadow:inset 3px 0 0 #0B4C84,0 0 0 1px #B9C7D3}
+}
+@media (prefers-reduced-motion:reduce){
+  .pm-p::before,.pm-p::after{transition:none!important}
+  .pm-p::after{transform:none}
+}
+/* 12-03 昼 デザインの改良の案1〜5（本人の指示「全部反映させて現行に」で本体に入れた）。外す時は、この中の該当する案の行を消して作り直す。
+   案1 一番上の写真の左の縁をなめらかに（600px 以上） 案2 冒頭の説明と導入文を文節で折り、PC は1行約40字まで 案3 白いカードの縁を半透明の紺の輪郭に
+   案4 見出し（h1〜h3）だけ字を詰める（palt） 案5 数字を等幅の字形に（tabular-nums） */
+/* P1 一番上の画面（PC）：写真（img.hp、x=538px から）の左の縁が紺の地の上に縦の線として見える。
+   写真そのものの左 22% を透明から徐々に出し（mask）、幕のグラデーションも段を増やしてなめらかにする。字の下の濃さは今と同じかそれ以上。スマホは今のまま */
+@media (min-width:600px){
+  [data-sec=hero] img.hp{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 6%,rgba(0,0,0,.6) 12%,rgba(0,0,0,.88) 18%,#000 24%);
+                         mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.25) 6%,rgba(0,0,0,.6) 12%,rgba(0,0,0,.88) 18%,#000 24%)}
+  [data-sec=hero] .hs:not(.hs2){background-image:linear-gradient(90deg,
+    #062F54 0%,#062F54 42%,rgba(6,47,84,.95) 46%,rgba(6,47,84,.88) 51%,
+    rgba(6,47,84,.78) 55%,rgba(6,47,84,.60) 60%,rgba(6,47,84,.40) 66%,rgba(6,47,84,.24) 72%,
+    rgba(6,47,84,.15) 77%,rgba(6,47,84,.10) 82%)!important}
+}
+/* P2 下層ページの冒頭の説明と欄の導入文：PC で1行が約60字になるのを約40字までにし、文節の途中や最後の「ます。」だけの行を作らない */
+@media (min-width:600px){
+  div.wrap.pt > p{max-width:40em}
+}
+:is(div.wrap.pt > p,p.jg-lead,p.sy-lead,p.sec-l,p.cv-desc){word-break:auto-phrase;text-wrap:pretty}
+/* P3 白いカードの縁：実線の灰色 1px をやめ、半透明の紺の輪郭（影と同じ色味）にする。地が灰色の所でも縁が濁らない */
+:is(a.bgl-card,.jg-idx a,.jg-runs li,.jg-cars li,.jg-flow li,a.cp-num,a.cp-soc,.blx-f,.blx-s,.ar3-panel,.cv-panel,.kp-card,.kp-main,.tm-w,.ua,.ac,.vtw,.rc,.lu-m,.vd,.oc,.kc,.naq-l,.ar-prev,.ar-next){
+  border-color:transparent!important;
+  box-shadow:0 0 0 1px rgba(3,31,57,.10),0 1px 2px rgba(3,31,57,.05),0 4px 14px rgba(3,31,57,.06)!important}
+/* P4 見出し（h1〜h3）だけ和文の詰め（palt）を入れ、字間を見出し用に整える。本文には入れない */
+:is(h1,h2,h3){font-feature-settings:"palt" 1}
+:is(main,section) :is(h2,h3):not([class*=lab]){letter-spacing:.02em!important}
+/* P5 数字を等幅の字形にする（回る数字の揺れ・表の桁のそろい） */
+:is([data-sec^=nm],.nmx,.kg,table,dl,.kp-pv,.cp-num,.hd-tel,.ft-p){font-variant-numeric:tabular-nums}
+/* brush-1208-pc */
+/* 12-08 PC 幅（960px 以上）のビジュアルの磨き直し。本人の判断が要らない小さな直し（A1〜A8）だけ。
+   文言・動き・色は変えない（新しい色・影・グラデーションは足さない）。スマホ・タブレット（959px 以下）には効かない。
+   直す前と後の値と画像：/tmp/qa10/pc/out/kekka.md */
+@media (min-width:960px){
+
+  /* A1 事業案内「一般貨物運送」：小見出し（便の種類・使う車と向いている荷物・主な輸送区間・ご依頼の流れ）の上と下の余白をそろえる。
+     今は上 28・32・0・0px、下 8・12・16・8px → 上 32px・下 12px（DESIGN.md の段） */
+  #ippan .wrap > .lab{margin:32px 0 12px!important}
+  #ippan .wrap > .lab + :is(.jg-runs,.jg-cars,.jg-rt,.jg-flow){margin-top:0!important}
+
+  /* A2 事業案内「主な輸送区間」の3枚：カードの間 16→12px。上の「便の種類」「使う車」の3枚と列の端をそろえる（今は 2px ずれる） */
+  #ippan .jg-rt{gap:12px}
+
+  /* A3 事業案内「そのほか」：見出しのすぐ下に表の線が付いている（間 0px）→ 24px あける */
+  .jg-sec .jg-hd + .jg-dl{margin-top:24px}
+
+  /* A4 車両情報「積める量のくらべ」：.tm td span{display:block} が中の「折らない印」(span.nw) にもかかり、
+     「1枚あたり／245kg／まで」が3行に割れている → 印を文の中に戻す。表の字 14.5px は段から外れているので 15px に */
+  .tm{font-size:16px}
+  .tm td span span{display:inline}
+
+  /* A5 ページの最後の中身から下の帯（相談の帯・線画）までの余白：今は 56〜128px の6通り。80px を超える所を 64px に。
+     車両情報 128→64、JRコンテナ 90→64、事業案内 84→64、プライバシーポリシー・運送約款・輸送の安全 84→64 */
+  main.sy > .wrap{padding-bottom:0!important}
+  main.wrap > div > section.sec:last-of-type{padding-bottom:8px}
+  main.jg > section.jg-sec:last-of-type{padding-bottom:40px}
+
+  /* A6 帯の下から最初の中身まで：DESIGN.md（12/2 VS-01）は PC 48px。相談と陸送の2ページだけ 28px のまま → 48px */
+  main.wrap.fm:not(:has(#rkf)){padding-top:48px!important}
+  section.rk-in{padding-top:48px}
+
+  /* A7 幅の狭い枠の短い文と、表の見出しの列：言葉の途中で折らない（文節で折る。DESIGN.md の禁則と同じ書き方）。
+     例：「ご相｜談いただいた方」「12フィー｜ト」「JRコンテナの販｜売」「相談フォ｜ーム」
+     Safari 向けの <wbr> と代わりの CSS は、後の claude_budoux_1203.py がこの規則を拾って自動で足す */
+  :is(.pv-u th,.jg-dl dt,.jg-idx a span,.jg-runs li > span,.jg-cars p,.jg-flow li > span,
+      .ua li,.pl-n li,.ac p,.cp-soc-i span,
+      .vd-ld span,.vd-lp,.vd-ln,.lu-s,.vd-v figcaption,.kp-b p,.kp-dl dd){word-break:auto-phrase;text-wrap:pretty;overflow-wrap:break-word}
+
+  /* A8 トップ「車両情報」のタブ：960〜1099px で「大型ウイング｜車」「4トンウイング｜車」と1字だけ次の行に落ちる。
+     タブの左右の内側 14→10px、絵と字の間 12→8px で名前が1行に入る（タブの高さは変わらない） */
+  @media (max-width:1099px){
+    .cv-tab{padding-left:10px;padding-right:10px;gap:8px}
+  }
+}
+/* brush-1208-sp */
+/* brush-1208-sp：スマホ・タブレット（959px 以下）の小さな直し（本人の判断が要らない A だけ）。2026-12-08
+   文言・動き・色は変えない。新しい色・影・グラデーションは足さない。PC（960px 以上）には効かない。
+   外す時は、この中の該当の行を消して作り直す。番号は kekka.md の表と同じ */
+@media (max-width:959px){
+
+/* SP-01 事業案内：小見出し「主な輸送区間」「ご依頼の流れ」が、すぐ上のリンク・注記と 0px でくっついていた
+   → 32px（同じページの「使う車と向いている荷物」の上と同じ間） */
+.jg-more + .lab,.jg-rt-n + .lab{margin-top:32px}
+
+/* SP-02 事業案内「そのほか」：見出しの下に表の紺の線（2px）が 0px で付き、下線つきの見出しに見えていた → 16px あける */
+.jg-hd + .jg-dl{margin-top:16px}
+
+/* SP-03 トップ 事業案内の紺の箱：題のリンク「一般貨物運送」の押せる高さ 34px（768px は 32px）→ 48px（46px）（見た目と位置は変えない） */
+.bz-t{padding-block:7px;margin-block:-7px}
+
+/* SP-04 ブログ・ブログの記事（600〜959px）：カテゴリの札の高さ 40px・36px・28px → 44px（599px 以下と同じ） */
+.bgl-cat,.ar-cl a,.ar-cat{min-height:44px}
+
+/* SP-05 運賃の目安・陸送：文中のリンク「相談フォーム」「下のフォーム」が「フ／ォーム」「フォー／ム」で折れ、
+   行の頭に小さい「ォ」が来ていた → リンクの中では折らない */
+.uf .pl-n a,.rke .pl-n a{white-space:nowrap}
+
+/* SP-06 陸送「陸送の運賃の目安」の箱のプルダウン：ここだけ端末の標準の形（矢印が太く字に近い）だった
+   → ほかのフォームと同じ細い矢印・右の余白 26px（12/2 F-02 と同じ指定。色は既存の #0B4C84・#A3B1BD） */
+.rke select{-webkit-appearance:none;appearance:none;padding-right:26px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%230B4C84' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;background-size:11px 7px;text-overflow:ellipsis}
+.rke select:disabled{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%23A3B1BD' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;background-size:11px 7px}
+
+/* SP-07 トップ 事業案内の3枚（600〜879px）：「JRコンテナの販売」だけ題が2行で、説明の書き出しが 14px ずれていた
+   → 題の行の高さを 50px（2行の高さ）にそろえる。箱の高さは変わらない */
+@media (min-width:600px) and (max-width:879px){.bz-c > span:first-child{min-height:50px}}
+
+/* SP-08 車両情報「積める量のくらべ」
+   (1) 720〜959px の表：「平置き」「2段に積むと」の列が 77px・100px（字の幅 49px・72px）で、
+       「1枚あ／たり／245kg／まで」のように4〜5行に積まれていた → 列の幅を決めて割り振る（中は PC と同じ「1枚あたり／245kg／まで」の3行）
+       （列の幅：車種 156px・平置き 100px・2段 112px・最大積載量 140px（左右の余白 14px ずつを含む）、上から見た図は残り）。車種名は2行まで（切れ目は SP-17） */
+@media (min-width:720px){
+  .tm{table-layout:fixed}
+  .tm thead th:nth-child(1){width:128px}
+  .tm thead th:nth-child(3){width:72px}
+  .tm thead th:nth-child(4){width:84px}
+  .tm thead th:nth-child(5){width:112px}
+  .tm tbody th{white-space:normal}
+}
+/* (2) 車種名のリンクの押せる高さ 24px（768px は 21px）→ 48px（45px）（見た目と位置は変えない） */
+.tm tbody th a{padding-block:12px;margin-block:-12px}
+
+/* SP-09 フッター（599px 以下・全ページ）：住所の段落が flex（間 16px）で、全角の空きも1つの箱になり、
+   390px では「藤田字南40-1」と電話の間が 46px、430px では電話と FAX が 30px 右へずれて同じ行に並んでいた
+   → スマホでは普通の段落に戻す（電話の前は全角の空き1つ＝14px、FAX は行の頭から。PC は今のまま） */
+@media (max-width:599px){.ft .ft-p{display:block}}
+
+/* SP-10 トップ 事業案内の紺の箱の表（599px 以下）：14.5px は DESIGN.md の段にない → 14px */
+@media (max-width:599px){.bz-row{font-size:15px!important}}
+
+/* SP-11 言葉の途中の改行・1字だけの行（文字は変えない。Safari には BudouX の step が <wbr> を入れる） */
+.bz-row > span:not(.bz-k){word-break:auto-phrase}            /* トップ 紺の箱「パワーゲ／ート」 */
+.blx-t{word-break:auto-phrase}                                /* トップ ブログの一覧の題「納／車されました」（Chrome・Edge） */
+.bz-ds,.cp-soc-t + span{text-wrap:pretty}                     /* トップ 1字だけの最後の行（360px「運びま／す」、768px「使えま／す。」） */
+@media (min-width:375px){li.ev > span{word-break:auto-phrase}} /* 会社概要 沿革「許可／を取得」「（回／送）」 */
+@media (max-width:374px){.jg-idx a{gap:6px;padding-inline:8px}} /* 事業案内 上の目次（360px）「一般貨物運／送」：字の幅 83px → 89px */
+.jg-idx a span{word-break:auto-phrase}                         /* 同じ目次：2行になる時は「JRコンテナの／販売」で折る */
+/* SP-19 行の頭に小さい「ァィゥェォッャュョ」や「ー」を置かない（日本語の組版の決まり。line-break:strict）。
+   12ページ×360〜768px で測って、ページの高さは変わらない。ブログの記事の本文は対象外なので今のまま */
+body{line-break:strict}
+.ar-body{line-break:auto}
+
+/* SP-18 折らないかたまり（claude_brush_1208_sp.py が足す span。959px 以下だけ。359px 以下は既存の .nw と同じく折ってよい） */
+.nw-sp{white-space:nowrap}
+@media (max-width:359px){.nw-sp{white-space:normal}}
+
+/* SP-12 押せる高さ（見た目と位置は変えない） */
+.jg-more a{padding-block:12px;margin-block:-12px} /* 事業案内「荷台の内寸や…車両情報へ→」21px → 45px（SP-01 で下が 32px あく） */
+.ct dd > ul > li > a{padding-block:4px}   /* 会社概要「事業内容」のリンク 21px → 29px（上下のリンクとは重ならない） */
+@media (min-width:600px){
+  .uf fieldset > a.il{display:inline-block;padding-block:12px;margin-top:-4px;margin-bottom:-12px} /* 運賃の目安（768px）「車両の陸送…」：上の「相談フォーム」との字の間 6px → 21px、押せる高さ 20px → 44px */
+}
+}
+/* uf-1208 */
+/* 12-08 昼 本人「勧めるを採用して、本人が決めるはよしなにして」：磨き直しの B を入れた分（並びの入れ替えは scripts/claude_user_fixes_1208.py）
+   どのページにも入る規則だけをここに書く。ページだけの規則は台本の PAGE_CSS */
+
+/* R3 キーボードで選んだ時の輪郭：緑 #2E8B4E（色の決まりに無い）→ 紺 #0B4C84。紺や写真の地の上は白（紺の輪郭が地に溶けるため） */
+:focus-visible{outline-color:#0B4C84!important}
+:is(.pl-s:focus,.uf input[type=text]:focus,.ck:has(input:focus-visible),.rb:has(input:focus-visible)){outline-color:#0B4C84!important}
+:is(footer,[data-sec=hero],[data-sec=cta],[data-sec=num],.kp-ct,.kp-ct-sec,.dkc,.pt,[style*="background: #0B4C84"],[style*="background: #062F54"],[style*="background: #031F39"]) :focus-visible{outline-color:#FFFFFF!important}
+/* 紺の地のボタン（スマホのメニューのボタン・下の帯のメニュー）は内側の輪郭なので白。開いている時（薄い青の地）は紺 */
+:is(.spmb,.spb button):focus-visible{outline-color:#FFFFFF!important}
+:is(.spmb,.spb button)[aria-expanded="true"]:focus-visible{outline-color:#0B4C84!important}
+/* 本文へ移動（紺の札）：輪郭を札の内側に白で */
+.skip:focus{outline-color:#FFFFFF!important;outline-offset:-6px!important}
+/* ロゴ：ヘッダーが白い時も写真の上で透明な時も見えるよう、紺の輪郭の外に白い縁 */
+a.lgo:focus-visible{box-shadow:0 0 0 7px #FFFFFF}
+
+/* D3 トップのヘッダー（写真の上で透明の時）の受付時間：写真の上で 4.49:1（基準 4.5:1）→ 字の不透明度 0.75 → 0.82。番号の字は変えない */
+.hd-tel span{opacity:.82}
+
+/* art-1208-band */ /* 帯の絵の描き込み（parts/art_1208/band_*.py。CSS は今のまま） */
+/* art-1208b-band2 */ @media (max-width:600px){.dv-b2pc{display:none}}  /* 帯の絵⑧のイラスト版（parts/art_1208b/band2_*.py）：スマホで潰れる細かい物（果樹園・葉の筋・照り返し・取っ手）は出さない。<use> の写しの中にも効くよう、子孫の組み合わせでない1つのクラスで書く */
+/* b-1208c-band2 b4_garage_extras */ @media (max-width:600px){.dv-b4pc{display:none}}.b4kb{fill:#0B4C84;stroke:#0B4C84}
+
+
+/* rv-1210 */
+/* 12-10 本人：琥珀は見出しの短い線だけ。「こんなときに」の四角・404 の行先の字を紺と白に、送信完了のチェックの丸を紺に（14） */
+html body .cv-use li::before{background:#0B4C84!important}
+html body main.km > div.dest > :is(b,span){color:#FFFFFF!important}
+html body .km h1::before{background-color:#0B4C84!important}
+/* 6 会社情報の枠に入った「輸送の安全に関する取り組み」を「取り｜組み」で折らない */
+.pm-p .pm-l{word-break:keep-all;overflow-wrap:anywhere}
+
+
+/* menu-order-1210：開いた中の列を 会社情報・輸送サービス・関連事業 の順に、同じ幅で */
+html body .pm-g[data-g="3"] .pm-p{left:var(--pm-pl);width:calc(var(--pm-w) / 3)}
+html body .pm-g[data-g="1"] .pm-p{left:calc(var(--pm-pl) + var(--pm-w) / 3 + 40px);width:calc(var(--pm-w) / 3)}
+html body .pm-g[data-g="2"] .pm-p{left:calc(var(--pm-pl) + var(--pm-w) * 2 / 3 + 80px);width:calc(var(--pm-w) / 3)}
+
+
+/* menu-order-1210 t15：採用情報は関連事業の下に、間を空けた別の段で */
+.spm ul.spm-solo{margin-top:20px;border-top:1px solid #E3EAF0}
+
+
+/* blog-move-1210：今の記事（SWELL）から移した飾り。色はサイトの紺の濃淡と白 */
+.ar-body h2{margin:40px 0 16px;padding:0 0 10px;border-bottom:2px solid #062F54;font-size:22px;line-height:1.5;color:#031F39}
+.ar-body h3{margin:36px 0 14px;padding-left:12px;border-left:4px solid #0B4C84;font-size:19px;line-height:1.55;color:#031F39}
+.ar-body ul,.ar-body ol{margin:0 0 28px;padding-left:1.4em}
+.ar-body li{margin:4px 0}
+.ar-body a{color:#0B4C84;text-decoration:underline;text-underline-offset:3px}
+.ar-body strong{font-weight:700;color:#031F39}
+.ar-body .ar-l{font-size:1.12em}
+.ar-body .ar-xl{font-size:1.25em}
+.ar-body .ar-s{font-size:.92em}
+.ar-body .ar-c{text-align:center}
+.ar-body mark.ar-mk{background:linear-gradient(transparent 58%,#D6E4F0 58%);color:inherit;padding:0 1px}
+.ar-body .ar-bg{background:#EAF1F8;padding:2px 4px}
+.ar-body .ar-tag{display:inline-block;margin:0 0 12px;padding:6px 14px;background:#0B4C84;color:#FFFFFF;font-size:15.5px;font-weight:700;line-height:1.6}
+.ar-body .ar-fig{margin:0 0 32px}
+.ar-body .ar-fig[style]{margin-left:auto;margin-right:auto}
+.ar-body figcaption{margin-top:8px;font-size:15px;line-height:1.7;color:#4F6475}
+.ar-gal{display:grid;gap:8px;margin:0 0 32px}
+.ar-gal-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ar-gal-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ar-gal figure{margin:0;min-width:0}
+.ar-gal img{display:block;width:100%;height:auto;border:1px solid #D8E1E8;box-sizing:border-box}
+.ar-gal-crop img{aspect-ratio:1/1;object-fit:cover}
+.ar-gal + figcaption{margin:-24px 0 28px}
+.ar-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0 0 4px}
+.ar-cols > div{min-width:0}
+.ar-yt{position:relative;margin:0 0 32px;aspect-ratio:16/9;background:#031F39}
+.ar-yt-v{aspect-ratio:9/16;max-width:360px;margin-left:auto;margin-right:auto}
+.ar-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ar-vid{margin:0 0 32px}
+.ar-vid video{display:block;width:100%;height:auto;max-height:80vh;background:#031F39}
+.ar-vid-v{max-width:360px;margin-left:auto;margin-right:auto}
+.ar-q{margin:0 0 28px;padding:16px 20px;border-left:4px solid #B9C7D3;background:#F4F7F9}
+.ar-q p:last-child{margin-bottom:0}
+.ar-hr{margin:36px 0;border:0;border-top:1px solid #D8E1E8}
+.ar-eye{margin:0 0 32px}
+.ar-eye img{display:block;width:100%;height:auto;border:1px solid #D8E1E8}
+@media (max-width:599px){
+.ar-gal-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ar-body h2{font-size:20px}
+.ar-body h3{font-size:18px}
+}
+
+
+/* motion-1210：UI の動きを EaseOutQuint・0.35 秒以内に。出す時は瞬時、隠す時は軽くフェード。触れていない物は動かさない（clickandmagic の目安） */
+@media (prefers-reduced-motion:no-preference){
+:root{--ez-q:cubic-bezier(.22,1,.36,1)}
+html body .rv.in .it{transition-timing-function:var(--ez-q)}
+html body .rv[data-sec=hero] .it,html body .rv[data-sec=band] .it{animation-timing-function:var(--ez-q)}
+html body .cd img{transition:transform .35s var(--ez-q)}
+html body .rec-bg img{transition:transform .35s var(--ez-q)}
+html body .go .ar{transition:transform .2s var(--ez-q)}
+html body .hn .pm-b::after,html body .nv::after{transition-timing-function:var(--ez-q)}
+html body header.hd2 .spmb{transition-timing-function:var(--ez-q)}
+html body .spm-p{animation-timing-function:var(--ez-q)}
+html body .pm-sheet::before{transition-timing-function:var(--ez-q)}
+html body .pm-p{transition:opacity .22s ease-out,transform .25s var(--ez-q),visibility 0s .25s}
+html body .pm-vi.open .pm-p{transition:opacity .1s linear,transform .3s var(--ez-q)}
+html body .rv.in .bt span[aria-hidden="true"],html body .rv.in .btn span[aria-hidden="true"]{animation:none}
+html body a span[aria-hidden="true"],html body button span[aria-hidden="true"]{transition:transform .25s var(--ez-q)}
+html body a:focus-visible span[aria-hidden="true"]{animation:none;transform:translateX(4px)}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+html body :is(a.blx-f,a.bgl-card,a.cp-num,a.cp-soc,.jg-idx a,a.bz-c,a.fr-c,a.rec,.ar-prev,.ar-next){transition:box-shadow .2s var(--ez-q),transform .2s var(--ez-q)}
+html body a:hover span[aria-hidden="true"],html body button:hover span[aria-hidden="true"]{animation:none;transform:translateX(4px)}
+}
+
+
+/* menu-cta-1210：スマホのメニューの「輸送のご相談・お見積もり」を採用情報の上の行に。薄い紺の地・紺の字・左に紺の線 */
+.spm li a.spm-go{background:#EAF1F8;box-shadow:inset 4px 0 0 #0B4C84;color:#0B4C84}
+.spm li a.spm-go::after{border-top-color:#0B4C84;border-right-color:#0B4C84}
+.spm li a.spm-go:active{background:#DCE7F1}
+
+
+/* user-fixes-1211：メニューの「ブログ」を少し目立たせる（紺の字・薄い地）。順番は変えない */
+.spm li a.spm-blog{background:#F4F7F9;color:#0B4C84}
+.pm-p a.pm-blog{background:#E3ECF5}
+.pm-p a.pm-blog .pm-l{color:#0B4C84}
+/* 下の帯（相談・運賃の目安・メニュー）の字は前の 12px のまま（13px だと 320px の画面で 3〜6px はみ出す） */
+.spb a,.spb button{font-size:12px!important}
+@media (max-width:359px){.cp-r dd .nw{white-space:normal}.tm th,.tm td{font-size:14.5px!important}.tm td .nw,.tm th .nw{white-space:normal}}
+/* 会社概要の営業所（地図の右に住所と電話）：600〜719px で電話の行が入らない時は、住所の列を地図の下に回す */
+@media (max-width:719px){.oc.oc-h{flex-wrap:wrap}}
+
+/* bdx-1203 BudouX：auto-phrase に未対応のブラウザ（Safari・iOS）だけ。<wbr> の所で改行する */@supports not (word-break:auto-phrase){@media (min-width:600px){.h-ld,.ct-ld,.ar3-panel > p,.kp-main .kp-b > p:first-child{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}} @media (min-width:960px){.pt > p:last-of-type{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}} .cp-soc-t{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere} @media (min-width:600px){main.km p{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}} @media (min-width:600px){[data-sec=cars] .cv-u{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}} .bgl-t{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere} @media (max-width:599px){.ft-g3 a{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}} form .fe,form .fes{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere} form:has(.fsw) p:not(.fe):not(.fes){word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere} :is(div.wrap.pt > p,p.jg-lead,p.sy-lead,p.sec-l,p.cv-desc){word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere} @media (min-width:960px){:is(.pv-u th,.jg-dl dt,.jg-idx a span,.jg-runs li > span,.jg-cars p,.jg-flow li > span, .ua li,.pl-n li,.ac p,.cp-soc-i span, .vd-ld span,.vd-lp,.vd-ln,.lu-s,.vd-v figcaption,.kp-b p,.kp-dl dd){word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}} @media (max-width:959px){.bz-row > span:not(.bz-k){word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}} @media (max-width:959px){.blx-t{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}} @media (max-width:959px){@media (min-width:375px){li.ev > span{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}}} @media (max-width:959px){.jg-idx a span{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}} [style*="auto-phrase"]{word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere} [data-nb]{word-break:normal!important}}
+.memo{display:none!important}
