@@ -202,6 +202,27 @@
     return ty !== 'radio' && ty !== 'checkbox' && ty !== 'file';
   }
 
+  // 12-12：台本の値（data-dcb-…）と画面がずれている欄だけ、選び直したのと同じ合図を送る（上から順に。都道府県→市区町村の順になる）
+  function resync() {
+    var L = document.querySelectorAll('select[data-dcb-value],input[data-dcb-value],textarea[data-dcb-value],input[data-dcb-checked]'), todo = [], i, el, ty, b;
+    for (i = 0; i < L.length; i++) {
+      el = L[i]; ty = (el.getAttribute('type') || '').toLowerCase();
+      if (ty === 'radio') { if (el.checked && !el.hasAttribute('checked')) todo.push(el); }
+      else if (ty === 'checkbox') { if (el.checked !== el.hasAttribute('checked')) todo.push(el); }
+      else {
+        b = el.getAttribute('data-dcb-value') || '';
+        if (el.value === b) continue;
+        // 台本の値が選択肢に無い欄（市区町村がまだ無い等）は、ずれではないので触らない
+        if (el.nodeName === 'SELECT' && !Array.prototype.some.call(el.options, function (o) { return o.value === b; })) continue;
+        todo.push(el);
+      }
+    }
+    todo.forEach(function (x) {
+      if (!x.hasAttribute('data-on-change') && x.hasAttribute('data-on-click')) x.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      else x.dispatchEvent(new Event(textLike(x) ? 'input' : 'change', { bubbles: true }));
+    });
+  }
+
   var BODY, PROPS;
   function start() {
     BODY = json('dc-body') || '';
@@ -220,6 +241,13 @@
     document.addEventListener('change', function (e) { if (!textLike(e.target)) dispatch('change', e); });
     render();
     if (comp && comp.componentDidMount) { try { comp.componentDidMount(); } catch (e) { console.error(e); } }
+    // 12-12（公開後のレビュー）：戻る・再読み込みのとき、ブラウザが選択（都道府県・車種など）だけを元に戻し、台本の値は空のまま
+    // ＝「都道府県は残っているのに市区町村が選べない」状態になる。ブラウザが戻した値を、台本へ伝え直す
+    var nv = (window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    if (nv.type === 'back_forward' || nv.type === 'reload') {
+      setTimeout(resync, 0);
+      window.addEventListener('pageshow', function () { setTimeout(resync, 0); }, { once: true });
+    }
     // 別のページから #見出し の付いたリンクで来たときは、中身を組み立てたあとでそこへ移る
     var h = decodeURIComponent((location.hash || '').slice(1));
     if (h && /^[\w-]+$/.test(h)) {
