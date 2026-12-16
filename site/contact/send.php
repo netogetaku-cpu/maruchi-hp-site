@@ -58,7 +58,7 @@ if (count($hits) >= 5) out(['ok' => false, 'msg' => 'rate'], 429);
 $hits[] = $now; @file_put_contents($rl, implode(',', $hits), LOCK_EX);
 
 // 受け取る欄（名前 → 文字数の上限）。ここに無い欄は捨てる
-$fields = ['page' => 200, 'kind' => 100, 'qfp' => 20, 'qfc' => 40, 'qtp' => 20, 'qtc' => 40, 'cargo' => 200,
+$fields = ['page' => 200, 'kind' => 100, 'qfp' => 20, 'qfc' => 40, 'qtp' => 20, 'qtc' => 40, 'cargo' => 200, 'nisugata' => 200,
   'date' => 20, 'date2' => 20, 'days' => 100, 'trucks' => 50, 'weight' => 100, 'car' => 100, 'cond' => 300,
   'vtype' => 100, 'vehicle' => 100, 'vname' => 100, 'units' => 50, 'plate' => 100, 'drive' => 50,
   'note' => 2000, 'company' => 100, 'person' => 100, 'tel' => 30, 'email' => 200];
@@ -66,7 +66,7 @@ $val = [];
 foreach ($fields as $k => $max) {
   if (!isset($_POST[$k])) continue;
   $v = $_POST[$k];
-  if (is_array($v)) $v = implode('・', array_map(fn($x) => oneline(clean((string)$x, 100)), array_slice($v, 0, 20)));
+  if (is_array($v)) $v = implode($k === 'nisugata' ? '、' : '・', array_map(fn($x) => oneline(clean((string)$x, 100)), array_slice($v, 0, 20)));
   $v = clean((string)$v, $max);
   if ($k !== 'note') $v = oneline($v);
   if ($v !== '') $val[$k] = $v;
@@ -103,7 +103,7 @@ if ($isRiku) {
 } else {
   $k0 = $val['kind'] ?? '';
   $dl = strpos($k0, '定期') !== false ? '開始の希望日' : (strpos($k0, '臨時') !== false ? '期間のはじめ' : '希望日');
-  $items = [['ご用件', $val['kind'] ?? ''], ['区間（積み地 → 降ろし地）', $route], ['荷物', $val['cargo'] ?? ''],
+  $items = [['ご用件', $val['kind'] ?? ''], ['区間（積み地 → 降ろし地）', $route], ['荷姿', $val['nisugata'] ?? ''], ['数や大きさ', $val['cargo'] ?? ''],  // 12-17 荷姿は絵から選ぶ（いくつでも。「・」でつなぐ）
     [$dl, $val['date'] ?? ''], ['期間のおわり', $val['date2'] ?? ''], ['運行の曜日', $val['days'] ?? ''], ['台数', $val['trucks'] ?? ''],
     ['重さ', $val['weight'] ?? ''], ['車種の希望', $val['car'] ?? ''], ['積み降ろしの条件', $val['cond'] ?? ''],
     ['陸送する車', $val['vehicle'] ?? ''], ['陸送の台数', $val['units'] ?? ''], ['ナンバー', $val['plate'] ?? ''], ['自走', $val['drive'] ?? ''],

@@ -41,7 +41,8 @@
       // 同じ名前の欄が複数（積み降ろしの条件・運行の曜日のチェック）は「・」でつないで1つにする（サーバーは最後の1つしか受け取らないため）
       var seen = {};
       fd.forEach(function (v, k) { if (typeof v === 'string') { (seen[k] = seen[k] || []).push(v); } });
-      Object.keys(seen).forEach(function (k) { if (seen[k].length > 1) fd.set(k, seen[k].join('・')); });
+      // 12-17 荷姿は「段ボール・ケース」と名前に・を含むので、区切りを、にする
+      Object.keys(seen).forEach(function (k) { if (seen[k].length > 1) fd.set(k, seen[k].join(k.indexOf('nisugata') === 0 ? '、' : '・')); });
       fd.append('page', location.pathname);
       fd.append('t', token);
       return fetch(ENDPOINT, { method: 'POST', body: fd, credentials: 'same-origin' })
