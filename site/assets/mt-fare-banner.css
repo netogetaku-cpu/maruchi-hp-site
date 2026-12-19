@@ -90,3 +90,17 @@
   #mt-fare-slot button svg { forced-color-adjust: none; }
 }
 @media print { #mt-fare-slot { display: none !important; } }
+
+/* 閉じずにフッター末尾のリンクまでスクロールできる余白。 */
+@media screen {
+  body:has(#mt-fare-slot:not([hidden])) footer.ft::after {
+    content: "";
+    display: block;
+    height: calc(114px + max(24px, env(safe-area-inset-bottom, 0px)));
+    pointer-events: none;
+  }
+}
+@media screen and (max-width: 959px) {
+  /* スマホ側のフッターは下部メニューの余白を既に確保している。 */
+  body:has(#mt-fare-slot:not([hidden])) footer.ft::after { height: 72px; }
+}
