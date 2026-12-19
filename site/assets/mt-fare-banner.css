@@ -1,0 +1,90 @@
+/* 道路の直前に高さゼロの枠を置き、既存の道路・地図と一緒に流す。 */
+#mt-fare-slot {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+  height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  line-height: 0;
+  --mtf-slide: 88px;
+}
+#mt-fare-slot[hidden] { display: none !important; }
+#mt-fare-slot .mtf-rail {
+  position: absolute;
+  box-sizing: border-box;
+  top: calc(var(--mtf-y, 0px) - 12px);
+  left: 0;
+  right: 0;
+  padding: 12px max(24px, env(safe-area-inset-right, 0px)) 12px 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#mt-fare-slot .mtf-card {
+  width: 440px;
+  height: 126px;
+  margin-left: auto;
+  position: relative;
+  pointer-events: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 17, 33, .24);
+}
+#mt-fare-slot a, #mt-fare-slot picture, #mt-fare-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 12px;
+}
+#mt-fare-slot a, #mt-fare-slot button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(0,96,75,.1);
+}
+#mt-fare-slot button {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  color: #092d47;
+  appearance: none;
+}
+#mt-fare-slot button svg { display: block; width: 28px; height: 28px; pointer-events: none; }
+#mt-fare-slot button:hover circle { fill: #e2f9ab; }
+#mt-fare-slot :is(a, button):focus-visible {
+  outline: 3px solid #145da0;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px white;
+}
+#mt-fare-slot.mtf-enter .mtf-card {
+  animation: mtf-in 320ms cubic-bezier(.22,.7,.34,1) both, mtf-show 145ms ease-out both;
+}
+#mt-fare-slot.mtf-exit .mtf-card {
+  pointer-events: none;
+  animation: mtf-show 110ms ease-out reverse both;
+}
+@keyframes mtf-in { from { transform: translateX(var(--mtf-slide)); } to { transform: none; } }
+@keyframes mtf-show { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 959px) {
+  #mt-fare-slot { --mtf-slide: 48px; }
+  #mt-fare-slot .mtf-rail { padding-right: calc(12px + env(safe-area-inset-right, 0px)); }
+  #mt-fare-slot .mtf-card { width: 276px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mt-fare-slot .mtf-card { animation: none !important; }
+}
+@media (forced-colors: active) {
+  #mt-fare-slot button svg { forced-color-adjust: none; }
+}
+@media print { #mt-fare-slot { display: none !important; } }
