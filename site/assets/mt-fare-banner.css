@@ -1,9 +1,9 @@
-/* 道路の直前に高さゼロの枠を置き、既存の道路・地図と一緒に流す。 */
+/* トップページの右下。背景のリンクやスクロールは遮らない。 */
 #mt-fare-slot {
-  position: relative;
-  z-index: 3;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 15;
   pointer-events: none;
-  height: 0;
   padding: 0;
   margin: 0;
   border: 0;
@@ -12,17 +12,14 @@
 }
 #mt-fare-slot[hidden] { display: none !important; }
 #mt-fare-slot .mtf-rail {
-  position: absolute;
   box-sizing: border-box;
-  top: calc(var(--mtf-y, 0px) - 12px);
-  left: 0;
-  right: 0;
-  padding: 12px max(24px, env(safe-area-inset-right, 0px)) 12px 0;
+  padding: 12px max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) 12px;
   overflow: hidden;
   pointer-events: none;
 }
 #mt-fare-slot .mtf-card {
   width: 440px;
+  max-width: 100%;
   height: 126px;
   margin-left: auto;
   position: relative;
@@ -78,7 +75,12 @@
 @keyframes mtf-show { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 959px) {
   #mt-fare-slot { --mtf-slide: 48px; }
-  #mt-fare-slot .mtf-rail { padding-right: calc(12px + env(safe-area-inset-right, 0px)); }
+  #mt-fare-slot .mtf-rail {
+    padding-right: calc(12px + env(safe-area-inset-right, 0px));
+    padding-left: calc(12px + env(safe-area-inset-left, 0px));
+    /* 下部メニューは安全領域の余白を含むので大きい方を一度だけ使う。 */
+    padding-bottom: calc(10px + max(var(--mtf-bar, 0px), env(safe-area-inset-bottom, 0px)));
+  }
   #mt-fare-slot .mtf-card { width: 276px; height: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
